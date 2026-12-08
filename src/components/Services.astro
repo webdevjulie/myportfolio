@@ -1,4 +1,4 @@
-<section id="services" class="relative overflow-hidden bg-black py-20">
+<section id="services" class="services-section relative overflow-hidden bg-black py-20">
   <div class="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl"></div>
   <div class="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl"></div>
 
@@ -55,14 +55,14 @@
       </article>
 
       <div class="service-connector reveal reveal-pop relative flex items-center justify-center py-4 lg:py-0">
-        <div class="absolute hidden h-full w-px bg-gradient-to-b from-transparent via-blue-500/40 to-transparent lg:block"></div>
-        <div class="absolute block h-px w-full bg-gradient-to-r from-transparent via-blue-500/40 to-transparent lg:hidden"></div>
+        <div class="service-connector-line-vertical absolute hidden h-full w-px bg-gradient-to-b from-transparent via-blue-500/40 to-transparent lg:block"></div>
+        <div class="service-connector-line-horizontal absolute block h-px w-full bg-gradient-to-r from-transparent via-blue-500/40 to-transparent lg:hidden"></div>
         <div class="absolute hidden h-full w-px flex-col items-center justify-between py-2 lg:flex">
           <span class="h-1.5 w-1.5 rounded-full bg-blue-400/60"></span>
           <span class="h-1.5 w-1.5 rounded-full bg-blue-400/60"></span>
           <span class="h-1.5 w-1.5 rounded-full bg-blue-400/60"></span>
         </div>
-        <div class="relative z-10 flex flex-col items-center gap-3 rounded-2xl border border-blue-500/30 bg-black/90 px-5 py-6 shadow-lg shadow-blue-950/40">
+        <div class="service-connector-card relative z-10 flex flex-col items-center gap-3 rounded-2xl border border-blue-500/30 bg-black/90 px-5 py-6 shadow-lg shadow-blue-950/40">
           <svg class="h-6 w-6 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 3v4a2 2 0 0 1-2 2H3"></path>
             <path d="M15 3v4a2 2 0 0 0 2 2h4"></path>
@@ -147,6 +147,16 @@
   </div>
 
   <style>
+    .services-section { color: #29231f; }
+    .services-section article { border-color: rgba(104,71,57,.18) !important; background: rgba(255,255,255,.64) !important; box-shadow: 0 16px 42px rgba(65,39,28,.07) !important; }
+    .services-section article:hover { border-color: rgba(143,32,39,.38) !important; background: #fffdf9 !important; box-shadow: 0 20px 48px rgba(65,39,28,.1) !important; }
+    .services-section article h3 { color: #29231f !important; }
+    .services-section article > p { color: #62584f !important; }
+    .services-section article span.rounded-full { border-color: rgba(143,32,39,.16) !important; background: rgba(143,32,39,.055) !important; color: #6a3435 !important; }
+    .service-connector-card { border-color: rgba(143,32,39,.2) !important; background: #fffaf2 !important; box-shadow: 0 14px 35px rgba(65,39,28,.09) !important; }
+    .service-connector-line-vertical { background-image: linear-gradient(to bottom,transparent,rgba(143,32,39,.35),transparent) !important; }
+    .service-connector-line-horizontal { background-image: linear-gradient(to right,transparent,rgba(143,32,39,.35),transparent) !important; }
+
     .reveal {
       opacity: 1;
       transform: none;

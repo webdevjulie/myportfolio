@@ -1,109 +1,97 @@
-<section id="about" class="relative py-20 bg-black overflow-hidden">
-  <!-- soft glow orbs for depth/balance -->
-  <div class="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl"></div>
-  <div class="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl"></div>
+<section id="about" class="about-section py-16 sm:py-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <header class="about-heading about-reveal mb-10 sm:mb-14">
+      <p>About me</p>
+      <h2>People first. <span>Thoughtful technology.</span></h2>
+      <p class="about-intro">Full-stack developer based in Laguna, Philippines, building web and mobile experiences for practical, real-world needs.</p>
+    </header>
 
-  <!-- scattered decorative dots -->
-  <div class="pointer-events-none absolute inset-0">
-    <span class="absolute left-[6%] top-[15%] h-1.5 w-1.5 rounded-full bg-blue-400/40"></span>
-    <span class="absolute left-[12%] top-[35%] h-1 w-1 rounded-full bg-blue-400/30"></span>
-    <span class="absolute left-[4%] bottom-[18%] h-1 w-1 rounded-full bg-blue-400/30"></span>
-    <span class="absolute left-[16%] bottom-[8%] h-1.5 w-1.5 rounded-full bg-blue-400/40"></span>
-
-    <span class="absolute right-[7%] top-[12%] h-1.5 w-1.5 rounded-full bg-blue-400/40"></span>
-    <span class="absolute right-[13%] top-[32%] h-1 w-1 rounded-full bg-blue-400/30"></span>
-    <span class="absolute right-[5%] bottom-[20%] h-1 w-1 rounded-full bg-blue-400/30"></span>
-    <span class="absolute right-[17%] bottom-[10%] h-1.5 w-1.5 rounded-full bg-blue-400/40"></span>
-
-    <span class="absolute left-[45%] top-[6%] h-1 w-1 rounded-full bg-blue-400/25"></span>
-    <span class="absolute right-[42%] bottom-[5%] h-1 w-1 rounded-full bg-blue-400/25"></span>
-  </div>
-
-  <div class="relative max-w-7xl mx-auto px-6">
-    <div class="text-center mb-16 fade-in">
-      <h2 class="mb-6 text-4xl font-bold md:text-5xl text-white">
-        WHO <span class="text-blue-400">I AM</span>
-      </h2>
-      <!-- small dot divider -->
-      <div class="flex items-center justify-center gap-2">
-        <span class="h-1 w-1 rounded-full bg-blue-500/60"></span>
-        <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-        <span class="h-1 w-1 rounded-full bg-blue-500/60"></span>
-      </div>
-    </div>
-
-    <div class="grid lg:grid-cols-2 gap-12 items-center">
-      <div class="space-y-8 fade-in">
-        <div class="space-y-6 text-slate-300 leading-relaxed">
-          <p class="text-lg">
-            I am a Full-Stack Developer who builds responsive, user-friendly websites and applications for businesses.
-          </p>
-          <p class="text-lg">
-            In addition to development, I handle social media accounts and provide data entry and bookkeeping support. I help businesses maintain an active online presence and keep their records organized.
-          </p>
+    <div class="about-layout">
+      <div class="about-profile about-reveal">
+        <figure class="about-portrait">
+          <img src={`${import.meta.env.BASE_URL}profile.png`} alt="Julie Anne De Los Reyes, full-stack developer" loading="lazy" />
+          <figcaption>
+            <strong>Julie Anne De Los Reyes</strong>
+            <span>FULL-STACK DEVELOPER · LAGUNA, PHILIPPINES</span>
+          </figcaption>
+        </figure>
+        <div class="about-facts">
+          <div><strong>Web</strong><span>Full-stack development</span></div>
+          <div><strong>Mobile</strong><span>Flutter applications</span></div>
         </div>
       </div>
 
-      <div class="fade-in">
-        <div class="glass-panel relative overflow-hidden rounded-2xl border border-blue-500/20 bg-black/40">
-          <!-- terminal header bar -->
-          <div class="flex items-center gap-2 border-b border-blue-500/20 bg-black/60 px-5 py-3">
-            <span class="h-3 w-3 rounded-full bg-red-500/70"></span>
-            <span class="h-3 w-3 rounded-full bg-yellow-500/70"></span>
-            <span class="h-3 w-3 rounded-full bg-blue-500/70"></span>
-            <span class="ml-3 font-mono text-xs text-slate-500">profile.json</span>
+      <div class="about-details about-reveal">
+        <div class="about-story">
+          <p>I build responsive websites, business systems, and mobile apps, taking projects from the interface through the backend and data layer.</p>
+          <p>My work includes billing and point-of-sale systems, e-commerce experiences, dashboards, and app concepts. I also bring experience in social media support, data entry, and bookkeeping.</p>
+          <p>I care about making digital tools clear and straightforward to use, with details that help people get their work done.</p>
+        </div>
+
+        <div class="about-columns">
+          <div>
+            <h3><span aria-hidden="true">✦</span> What I work on</h3>
+            <ul class="about-points">
+              <li>Full-stack websites and business systems</li>
+              <li>PHP, Laravel, Vue, and JavaScript projects</li>
+              <li>Mobile apps with Flutter and Dart</li>
+              <li>Database and payment integrations</li>
+              <li>Practical, responsive user interfaces</li>
+            </ul>
           </div>
-
-          <!-- label:value rows -->
-          <div class="divide-y divide-blue-500/10 px-6">
-            <div class="profile-row relative flex items-center gap-4 py-5">
-              <span class="absolute -left-[9px] h-1.5 w-1.5 rounded-full bg-blue-500/50"></span>
-              <svg class="h-5 w-5 flex-shrink-0 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z"></path>
-                <circle cx="12" cy="11" r="2.5"></circle>
-              </svg>
-              <div>
-                <p class="font-mono text-xs uppercase tracking-wider text-blue-400/80">Base</p>
-                <p class="mt-1 text-slate-200">Laguna, Philippines</p>
-              </div>
-            </div>
-
-            <div class="profile-row relative flex items-center gap-4 py-5">
-              <span class="absolute -left-[9px] h-1.5 w-1.5 rounded-full bg-blue-500/50"></span>
-              <svg class="h-5 w-5 flex-shrink-0 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="7 8 3 12 7 16"></polyline>
-                <polyline points="17 8 21 12 17 16"></polyline>
-                <line x1="14" y1="4" x2="10" y2="20"></line>
-              </svg>
-              <div>
-                <p class="font-mono text-xs uppercase tracking-wider text-blue-400/80">specialization</p>
-                <p class="mt-1 text-slate-200">Full-Stack Web &amp; Mobile App Development</p>
-              </div>
-            </div>
-
-            <div class="profile-row relative flex items-center gap-4 py-5">
-              <span class="absolute -left-[9px] h-1.5 w-1.5 rounded-full bg-blue-500/50"></span>
-              <svg class="h-5 w-5 flex-shrink-0 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="8"></circle>
-                <path d="M12 6v6l4 2"></path>
-              </svg>
-              <div>
-                <p class="font-mono text-xs uppercase tracking-wider text-blue-400/80">expertise</p>
-                <p class="mt-1 text-slate-200">Social Media, Data Entry &amp; Bookkeeping</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- bottom corner dot accent -->
-          <div class="pointer-events-none absolute bottom-3 right-4 flex gap-1 opacity-40">
-            <span class="h-1 w-1 rounded-full bg-blue-400"></span>
-            <span class="h-1 w-1 rounded-full bg-blue-400"></span>
-            <span class="h-1 w-1 rounded-full bg-blue-400"></span>
+          <div>
+            <h3><span aria-hidden="true">✦</span> What you can expect</h3>
+            <ul class="about-points about-points-alt">
+              <li>Solutions shaped around your workflow</li>
+              <li>Clear communication as work progresses</li>
+              <li>Careful attention to usability and detail</li>
+              <li>Organized, maintainable implementation</li>
+              <li>One point of contact from start to handover</li>
+            </ul>
           </div>
         </div>
+
+        <a class="about-contact" href="#contact">Let's talk about your project <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
+
+  <style>
+    .about-section { background: #f0e8dc; color: #29231f; }
+    .about-heading { max-width: 58rem; }
+    .about-heading > p:first-child { margin: 0 0 .55rem; color: #8f2027; font-size: .7rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .about-heading h2 { margin: 0; color: #29231f; font-family: "Manrope",sans-serif; font-size: clamp(2rem,5vw,3.5rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.08; }
+    .about-heading h2 span { color: #8f2027; }
+    .about-intro { max-width: 48rem; margin: 1rem 0 0; color: #62584f; font-size: clamp(1rem,2vw,1.15rem); line-height: 1.7; }
+    .about-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(2rem,6vw,4.5rem); }
+    .about-profile { min-width: 0; }
+    .about-portrait { position: relative; min-height: 28rem; margin: 0; overflow: hidden; border: 1px solid rgba(104,71,57,.18); border-radius: 1.25rem; background: #ded3c6; }
+    .about-portrait::after { position: absolute; inset: 25% 0 0; content: ""; background: linear-gradient(180deg,transparent 10%,rgba(28,22,20,.78) 100%); pointer-events: none; }
+    .about-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .about-portrait figcaption { position: absolute; z-index: 1; right: 1rem; bottom: 1rem; left: 1rem; display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem; border: 1px solid rgba(255,255,255,.22); border-radius: .9rem; background: rgba(35,29,26,.58); color: #fffaf2; backdrop-filter: blur(12px); }
+    .about-portrait figcaption strong { font-family: "Manrope",sans-serif; font-size: 1.05rem; }
+    .about-portrait figcaption span { color: rgba(255,250,242,.78); font-size: .62rem; font-weight: 700; letter-spacing: .13em; }
+    .about-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-top: .75rem; }
+    .about-facts > div { display: flex; min-height: 5rem; flex-direction: column; justify-content: center; gap: .2rem; padding: .9rem 1rem; border: 1px solid rgba(104,71,57,.15); border-radius: .9rem; background: rgba(255,255,255,.46); }
+    .about-facts strong { color: #8f2027; font-family: "Manrope",sans-serif; font-size: 1.25rem; font-weight: 800; }
+    .about-facts span { color: #756b63; font-size: .78rem; }
+    .about-details { padding-top: .15rem; }
+    .about-story { display: grid; gap: 1rem; color: #514741; font-size: .98rem; line-height: 1.75; }
+    .about-story p { margin: 0; }
+    .about-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .about-columns h3 { display: flex; align-items: center; gap: .55rem; margin: 0 0 .9rem; color: #8f2027; font-size: .68rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    .about-columns h3 span { font-size: .9rem; }
+    .about-points { display: grid; gap: .72rem; margin: 0; padding: 0; list-style: none; }
+    .about-points li { position: relative; padding-left: 1.25rem; color: #514741; font-size: .86rem; line-height: 1.5; }
+    .about-points li::before { position: absolute; top: 0; left: 0; color: #8f2027; content: "✓"; font-weight: 900; }
+    .about-points-alt li::before { color: #7350b5; }
+    .about-contact { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1.75rem; padding: .8rem 1.05rem; border-radius: 999px; background: #8f2027; color: #fffaf2; font-size: .84rem; font-weight: 750; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+    .about-contact:hover { transform: translateY(-2px); background: #71171d; }
+    .about-contact span { font-size: 1.1rem; }
+    @media (max-width: 800px) { .about-layout { grid-template-columns: minmax(0,1fr); }.about-profile { max-width: 34rem; }.about-portrait { min-height: 25rem; }.about-details { max-width: 54rem; } }
+    @media (max-width: 540px) { .about-columns { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }.about-portrait { min-height: 23rem; }.about-facts { gap: .55rem; }.about-facts > div { padding: .75rem; }.about-portrait figcaption span { font-size: .53rem; } }
+    @media (prefers-reduced-motion: reduce) { .about-contact { transition: none; } }
+  </style>
 </section>
 
 <script type="module">
@@ -115,62 +103,21 @@
   function initAbout() {
     const section = document.querySelector("#about");
     if (!section || section.dataset.aboutInitialized === "true") return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const fadeEls = section.querySelectorAll(".fade-in");
-    const profileRows = section.querySelectorAll(".profile-row");
-
-    if (!fadeEls.length) {
-      console.error("About: no .fade-in elements found.");
-      return;
-    }
-
     section.dataset.aboutInitialized = "true";
-
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    // Main blocks: heading, left paragraph, profile card
-    fadeEls.forEach((el, i) => {
-      gsap.from(el, {
-        y: 30,
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const elements = section.querySelectorAll(".about-reveal");
+    elements.forEach((element) => {
+      gsap.from(element, {
+        y: 20,
         opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        delay: i * 0.1,
-        scrollTrigger: {
-          trigger: el,
-          start: "top 88%",
-          toggleActions: "play none none reverse", // <-- reverses on scroll up
-        },
+        duration: .65,
+        ease: "power2.out",
+        scrollTrigger: { trigger: element, start: "top 90%", toggleActions: "play none none reverse" },
       });
     });
-
-    // Profile card rows
-    if (profileRows.length) {
-      gsap.from(profileRows, {
-        y: 16,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power2.out",
-        stagger: 0.15,
-        scrollTrigger: {
-          trigger: profileRows[0].closest(".glass-panel"),
-          start: "top 80%",
-          toggleActions: "play none none reverse", // <-- reverses on scroll up
-        },
-      });
-    }
   }
 
-  if (document.readyState === "complete") {
-    initAbout();
-  } else {
-    window.addEventListener("load", initAbout);
-  }
+  if (document.readyState === "complete") initAbout();
+  else window.addEventListener("load", initAbout);
   document.addEventListener("astro:page-load", initAbout);
 </script>

@@ -16,7 +16,7 @@ const { title = "Julie Anne De Los Reyes | Portfolio" } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script is:inline>
@@ -30,5 +30,27 @@ const { title = "Julie Anne De Los Reyes | Portfolio" } = Astro.props;
 
   <body class="bg-[var(--bg-main)] text-[var(--text-primary)]">
     <slot />
+    <div id="site-cursor-follower" aria-hidden="true"><span></span></div>
+    <script>
+      const cursorFollower = document.getElementById("site-cursor-follower");
+      const supportsCustomCursor = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!cursorFollower || !supportsCustomCursor || prefersReducedMotion) {
+        cursorFollower?.remove();
+      } else {
+        window.addEventListener("pointermove", (event) => {
+          cursorFollower.style.left = `${event.clientX}px`;
+          cursorFollower.style.top = `${event.clientY}px`;
+          cursorFollower.classList.add("is-visible");
+        }, { passive: true });
+
+        document.addEventListener("pointerover", (event) => {
+          cursorFollower.classList.toggle("is-hovering", Boolean(event.target.closest?.("a, button, [role='button']")));
+        });
+
+        window.addEventListener("blur", () => cursorFollower.classList.remove("is-visible"));
+      }
+    </script>
   </body>
 </html>

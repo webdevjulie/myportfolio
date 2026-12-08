@@ -7,6 +7,7 @@
 export async function initMessageForm() {
   const form = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
+  const submitLabel = submitBtn?.querySelector('.send-button-label');
   const successMessage = document.getElementById('success-message');
   const errorMessage = document.getElementById('error-message');
 
@@ -31,10 +32,23 @@ export async function initMessageForm() {
       return;
     }
 
+    hideMessages(successMessage, errorMessage);
+
+    // Without a configured form endpoint, prepare an email draft instead of
+    // leaving the visitor with a non-working submit button.
+    if (!getFormspreeId()) {
+      const subject = `Portfolio inquiry from ${data.name}`;
+      const body = `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`;
+      window.location.href = `mailto:julieannedelosreyes.work@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showSuccess('Your email app should open with your message ready. Press Send there to deliver it.', successMessage, errorMessage);
+      return;
+    }
+
     // Show loading state
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
-    hideMessages(successMessage, errorMessage);
+    submitBtn.classList.add('is-sending');
+    submitBtn.setAttribute('aria-busy', 'true');
+    if (submitLabel) submitLabel.textContent = 'Sending...';
 
     try {
       // Send directly to Formspree
@@ -43,16 +57,14 @@ export async function initMessageForm() {
       if (response.ok) {
         // Success
         form.reset();
-        submitBtn.textContent = 'Send Message';
-        submitBtn.disabled = false;
+        resetSubmitButton(submitBtn, submitLabel);
         showSuccess('Message sent successfully! We\'ll get back to you soon.', successMessage, errorMessage);
       } else {
         throw new Error(`Formspree error: ${response.status}`);
       }
     } catch (error) {
       console.error('Error sending message:', error);
-      submitBtn.textContent = 'Send Message';
-      submitBtn.disabled = false;
+      resetSubmitButton(submitBtn, submitLabel);
       const message = error instanceof TypeError
         ? 'Could not connect to the message service. Check your internet connection and try again.'
         : error instanceof Error && error.message
@@ -81,8 +93,8 @@ function validateForm(data) {
  * No backend required - works on GitHub Pages!
  */
 async function sendViaFormspree(data) {
-  const formspreeId = import.meta.env.VITE_FORMSPREE_ID?.trim();
-  if (!formspreeId || formspreeId === 'your_formspree_form_id') {
+  const formspreeId = getFormspreeId();
+  if (!formspreeId) {
     throw new Error('The contact form is not configured. Please email us directly.');
   }
 
@@ -118,6 +130,18 @@ async function sendViaFormspree(data) {
   }
 
   return response;
+}
+
+function getFormspreeId() {
+  const id = import.meta.env.VITE_FORMSPREE_ID?.trim();
+  return id && id !== 'your_formspree_form_id' ? id : '';
+}
+
+function resetSubmitButton(button, label) {
+  button.disabled = false;
+  button.classList.remove('is-sending');
+  button.removeAttribute('aria-busy');
+  if (label) label.textContent = 'Send message';
 }
 
 /**

@@ -1,190 +1,117 @@
-<section id="contact" class="relative bg-black py-20 overflow-hidden">
-  <!-- soft glow orbs for depth/balance -->
-  <div class="pointer-events-none absolute top-10 right-[10%] h-64 w-64 rounded-full bg-blue-600/10 blur-3xl"></div>
-  <div class="pointer-events-none absolute bottom-10 left-[8%] h-72 w-72 rounded-full bg-blue-600/10 blur-3xl"></div>
+<section id="contact" class="contact-section py-16 sm:py-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <header class="contact-heading mb-10 sm:mb-12">
+      <p>Get in touch</p>
+      <h2>Let's build<br />something <span>useful.</span></h2>
+      <p class="contact-intro">Tell me what you're working on and how I can help. Choose a direct channel or send a message below.</p>
+    </header>
 
-  <!-- scattered decorative dots -->
-  <div class="pointer-events-none absolute inset-0">
-    <span class="absolute left-[6%] top-[15%] h-1.5 w-1.5 rounded-full bg-blue-400/40"></span>
-    <span class="absolute left-[12%] top-[28%] h-1 w-1 rounded-full bg-blue-400/30"></span>
-    <span class="absolute right-[8%] top-[20%] h-1 w-1 rounded-full bg-blue-400/30"></span>
-    <span class="absolute right-[15%] top-[10%] h-1.5 w-1.5 rounded-full bg-blue-400/40"></span>
-    <span class="absolute left-[20%] bottom-[15%] h-1 w-1 rounded-full bg-blue-400/30"></span>
-    <span class="absolute right-[20%] bottom-[10%] h-1.5 w-1.5 rounded-full bg-blue-400/40"></span>
-    <span class="absolute right-[5%] bottom-[25%] h-1 w-1 rounded-full bg-blue-400/30"></span>
-  </div>
+    <div class="contact-layout">
+      <div class="contact-left">
+        <div class="contact-form-card">
+          <div class="contact-card-label"><span></span> Send a message</div>
+          <h3>Tell me about your project</h3>
+          <p class="form-hint">Share a few details and I'll get back to you by email.</p>
 
-  <div class="relative max-w-7xl mx-auto px-6">
-    <div class="contact-heading mb-16 px-8 py-10 text-center md:px-12">
-      <h2 class="mb-6 text-4xl font-bold md:text-5xl text-white">
-        START YOUR <span class="text-blue-400">PROJECT</span>
-      </h2>
-      <p class="text-lg text-slate-300">
-        Need help with social media management, data entry, or bookkeeping? Let's talk about how I can support your business.
-      </p>
-      <!-- small dot divider under subtitle -->
-      <div class="mt-6 flex items-center justify-center gap-2">
-        <span class="h-1 w-1 rounded-full bg-blue-500/60"></span>
-        <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-        <span class="h-1 w-1 rounded-full bg-blue-500/60"></span>
-      </div>
-    </div>
+          <div id="success-message" class="form-message success-message hidden" role="status">Message sent successfully! I'll get back to you soon.</div>
+          <div id="error-message" class="form-message error-message hidden" role="alert">Couldn't send your message. Please try again or contact me directly.</div>
 
-    <div class="grid lg:grid-cols-2 gap-12 items-start">
-      <!-- Left: Contact Info -->
-      <div class="contact-left space-y-8">
-        <div>
-          <h3 class="text-2xl font-bold mb-4 text-blue-300">How I Can Help</h3>
-          <p class="text-gray-400 text-lg leading-relaxed">
-            I manage social media accounts and provide reliable data entry and bookkeeping support. I can help keep your online presence active and your business records organized, so you can focus on what you do best.
-          </p>
-        </div>
-
-        <div class="glass-panel relative overflow-hidden rounded-2xl border border-blue-500/20 bg-black/40">
-          <!-- terminal header bar -->
-          <div class="flex items-center gap-2 border-b border-blue-500/20 bg-black/60 px-5 py-3">
-            <span class="h-3 w-3 rounded-full bg-red-500/70"></span>
-            <span class="h-3 w-3 rounded-full bg-yellow-500/70"></span>
-            <span class="h-3 w-3 rounded-full bg-blue-500/70"></span>
-            <span class="ml-3 font-mono text-xs text-slate-500">contact.json</span>
-          </div>
-
-          <!-- label:value rows -->
-          <div class="divide-y divide-blue-500/10 px-6">
-            <a href="mailto:delosreyesjulieanne199@gmail.com" class="contact-row group relative flex items-center gap-4 py-5 transition-colors">
-              <!-- connector node dot -->
-              <span class="absolute -left-[9px] h-1.5 w-1.5 rounded-full bg-blue-500/50 group-hover:bg-blue-400 transition-colors"></span>
-              <svg class="h-5 w-5 flex-shrink-0 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"></path>
-                <path d="m5 8 7 5 7-5"></path>
-              </svg>
-              <div class="min-w-0">
-                <p class="font-mono text-xs uppercase tracking-wider text-blue-400/80">email</p>
-                <p class="mt-1 truncate text-slate-200 group-hover:text-blue-300">delosreyesjulieanne199@gmail.com</p>
+          <form id="contact-form" class="contact-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Julie Anne" required />
               </div>
-            </a>
-
-            <a href="tel:09384251369" class="contact-row group relative flex items-center gap-4 py-5 transition-colors">
-              <span class="absolute -left-[9px] h-1.5 w-1.5 rounded-full bg-blue-500/50 group-hover:bg-blue-400 transition-colors"></span>
-              <svg class="h-5 w-5 flex-shrink-0 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7.5 4.5h3a1 1 0 0 1 .97.79l.86 2.58a1 1 0 0 1-.25 1.04l-1.46 1.46a13.5 13.5 0 0 0 5.95 5.95l1.46-1.46a1 1 0 0 1 1.04-.25l2.58.86a1 1 0 0 1 .79.97v3a1 1 0 0 1-1 1A16.5 16.5 0 0 1 4.5 5.5a1 1 0 0 1 1-1Z"></path>
-              </svg>
-              <div>
-                <p class="font-mono text-xs uppercase tracking-wider text-blue-400/80">phone</p>
-                <p class="mt-1 text-slate-200 group-hover:text-blue-300">0938 425 1369</p>
-              </div>
-            </a>
-
-            <div class="contact-row relative flex items-center gap-4 py-5">
-              <span class="absolute -left-[9px] h-1.5 w-1.5 rounded-full bg-blue-500/50"></span>
-              <svg class="h-5 w-5 flex-shrink-0 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z"></path>
-                <circle cx="12" cy="11" r="2.5"></circle>
-              </svg>
-              <div>
-                <p class="font-mono text-xs uppercase tracking-wider text-blue-400/80">location</p>
-                <p class="mt-1 text-slate-200">Calauan, Laguna, Philippines</p>
+              <div class="form-field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
               </div>
             </div>
-          </div>
-
-          <!-- bottom corner dot accent -->
-          <div class="absolute bottom-3 right-4 flex gap-1 opacity-40">
-            <span class="h-1 w-1 rounded-full bg-blue-400"></span>
-            <span class="h-1 w-1 rounded-full bg-blue-400"></span>
-            <span class="h-1 w-1 rounded-full bg-blue-400"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Send Message Form -->
-      <div class="contact-right glass-panel relative overflow-hidden rounded-2xl border border-blue-500/20 bg-black/40">
-        <!-- terminal header bar, matching the About profile card -->
-        <div class="flex items-center gap-2 border-b border-blue-500/20 bg-black/60 px-5 py-3">
-          <span class="h-3 w-3 rounded-full bg-red-500/70"></span>
-          <span class="h-3 w-3 rounded-full bg-yellow-500/70"></span>
-          <span class="h-3 w-3 rounded-full bg-blue-500/70"></span>
-          <span class="ml-3 font-mono text-xs text-slate-500">send_message.sh</span>
-        </div>
-
-        <div class="relative p-8">
-          <h3 class="text-2xl font-bold mb-6 text-blue-300">Send a Message</h3>
-
-          <!-- Success Message -->
-          <div
-            id="success-message"
-            class="hidden mb-4 rounded-lg bg-green-500/20 border border-green-500/40 px-4 py-3 text-sm text-green-300"
-          >
-            Message sent successfully! We'll get back to you soon.
-          </div>
-
-          <!-- Error Message -->
-          <div
-            id="error-message"
-            class="hidden mb-4 rounded-lg bg-red-500/20 border border-red-500/40 px-4 py-3 text-sm text-red-300"
-          >
-            Failed to send message. Please try again.
-          </div>
-
-          <form
-            id="contact-form"
-            class="space-y-5"
-          >
-            <div>
-              <label class="block text-sm text-gray-400 mb-2" for="name">Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                class="w-full rounded-xl border border-blue-500/20 bg-black/60 px-4 py-3 text-white placeholder-gray-500 outline-none focus:border-blue-400/60 transition-colors duration-300"
-                placeholder="Your name"
-              />
+            <div class="form-field">
+              <label for="message">What can I help with?</label>
+              <textarea id="message" name="message" rows="5" minlength="10" placeholder="A little about your project, goals, or the support you need..." required></textarea>
             </div>
-
-            <div>
-              <label class="block text-sm text-gray-400 mb-2" for="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                class="w-full rounded-xl border border-blue-500/20 bg-black/60 px-4 py-3 text-white placeholder-gray-500 outline-none focus:border-blue-400/60 transition-colors duration-300"
-                placeholder="you@example.com"
-              />
-            </div>
-
-            <div>
-              <label class="block text-sm text-gray-400 mb-2" for="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                required
-                class="w-full rounded-xl border border-blue-500/20 bg-black/60 px-4 py-3 text-white placeholder-gray-500 outline-none focus:border-blue-400/60 transition-colors duration-300 resize-none"
-                placeholder="Write your message here..."
-              ></textarea>
-            </div>
-
-            <button
-              id="submit-btn"
-              type="submit"
-              class="w-full rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Send Message
-            </button>
+            <button id="submit-btn" type="submit" class="send-button"><span class="send-button-label">Send message</span><span class="send-button-icon" aria-hidden="true">&rarr;</span></button>
           </form>
+        </div>
+      </div>
 
-          <!-- bottom corner dot accent -->
-          <div class="absolute bottom-3 right-4 flex gap-1 opacity-40">
-            <span class="h-1 w-1 rounded-full bg-blue-400"></span>
-            <span class="h-1 w-1 rounded-full bg-blue-400"></span>
-            <span class="h-1 w-1 rounded-full bg-blue-400"></span>
+      <div class="contact-right">
+        <div class="direct-card">
+          <div class="contact-card-label"><span></span> Direct channels</div>
+          <div class="contact-channels">
+            <a class="contact-row" href="mailto:julieannedelosreyes.work@gmail.com" aria-label="Email Julie Anne">
+              <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <span class="channel-copy"><strong>Email</strong><small>julieannedelosreyes.work@gmail.com</small></span><span class="channel-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="contact-row" href="https://wa.me/639384251369" target="_blank" rel="noopener noreferrer" aria-label="Message Julie Anne on WhatsApp">
+              <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 9c.6 2 2 3.5 4.2 4.3l1-.9 1.7.8c-.1 1-1 1.8-2 1.8-3.6-.4-6.5-3.3-6.8-6.8 0-1 .8-1.9 1.8-2l.8 1.7z"/></svg></span>
+              <span class="channel-copy"><strong>WhatsApp</strong><small>0938 425 1369 · Message directly</small></span><span class="channel-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="contact-row" href="https://www.facebook.com/lajulieanne" target="_blank" rel="noopener noreferrer" aria-label="Open Julie Anne's Facebook profile">
+              <span class="channel-icon channel-letter" aria-hidden="true">f</span>
+              <span class="channel-copy"><strong>Messenger</strong><small>Chat with me on Facebook</small></span><span class="channel-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="contact-row" href="https://www.linkedin.com/in/julie-anne-de-los-reyes-7281b72b4" target="_blank" rel="noopener noreferrer" aria-label="Connect with Julie Anne on LinkedIn">
+              <span class="channel-icon channel-letter" aria-hidden="true">in</span>
+              <span class="channel-copy"><strong>LinkedIn</strong><small>Connect professionally</small></span><span class="channel-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="contact-row" href="https://www.onlinejobs.ph/jobseekers/info/3394417" target="_blank" rel="noopener noreferrer" aria-label="View Julie Anne's OnlineJobs.ph profile">
+              <span class="channel-icon channel-letter olj-icon" aria-hidden="true">OJ</span>
+              <span class="channel-copy"><strong>OnlineJobs.ph</strong><small>View my job seeker profile</small></span><span class="channel-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
+        </div>
+
+        <div class="quick-contact-card">
+          <div class="contact-card-label"><span></span> Prefer a quick message?</div>
+          <p>Reach out on WhatsApp for a direct conversation about your project or support needs.</p>
+          <a href="https://wa.me/639384251369" target="_blank" rel="noopener noreferrer">Message on WhatsApp <span aria-hidden="true">&nearr;</span></a>
         </div>
       </div>
     </div>
   </div>
+
+  <style>
+    .contact-section { background: #f7f2e9; color: #29231f; }
+    .contact-heading > p:first-child { margin: 0 0 .55rem; color: #8f2027; font-size: .7rem; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
+    .contact-heading h2 { margin: 0; color: #29231f; font-family: "Manrope",sans-serif; font-size: clamp(2.7rem,7vw,5.4rem); font-weight: 800; letter-spacing: -.065em; line-height: .98; }
+    .contact-heading h2 span { color: #8f2027; }
+    .contact-intro { max-width: 38rem; margin: 1.1rem 0 0; color: #62584f; font-size: 1rem; line-height: 1.7; }
+    .contact-layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(19rem,.9fr); align-items: start; gap: 1.1rem; }
+    .contact-form-card,.direct-card,.quick-contact-card { border: 1px solid rgba(104,71,57,.17); border-radius: 1.15rem; background: rgba(255,255,255,.52); box-shadow: 0 18px 48px rgba(65,39,28,.055); }
+    .contact-form-card { padding: clamp(1.25rem,3vw,2rem); }
+    .contact-card-label { display: flex; align-items: center; gap: .55rem; color: #8f2027; font-size: .67rem; font-weight: 850; letter-spacing: .18em; text-transform: uppercase; }
+    .contact-card-label > span { width: .48rem; height: .48rem; border-radius: 50%; background: #8f2027; box-shadow: 0 0 0 4px rgba(143,32,39,.09); }
+    .contact-form-card h3 { margin: 1.2rem 0 .3rem; color: #29231f; font-family: "Manrope",sans-serif; font-size: 1.55rem; font-weight: 800; letter-spacing: -.04em; }
+    .form-hint { margin: 0 0 1.5rem; color: #756b63; font-size: .88rem; }
+    .contact-form { display: grid; gap: 1.15rem; }
+    .form-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; }
+    .form-field { display: grid; gap: .45rem; }
+    .form-field label { color: #62584f; font-size: .75rem; font-weight: 750; }
+    .form-field input,.form-field textarea { width: 100%; border: 1px solid #ded3c6; border-radius: .7rem; outline: none; background: #fffdf9; color: #29231f; font: inherit; font-size: .9rem; transition: border-color .2s,box-shadow .2s; }
+    .form-field input { min-height: 2.9rem; padding: .7rem .85rem; }
+    .form-field textarea { min-height: 8rem; padding: .8rem .85rem; resize: vertical; }
+    .form-field input::placeholder,.form-field textarea::placeholder { color: #9b9087; }
+    .form-field input:focus,.form-field textarea:focus { border-color: #8f2027; box-shadow: 0 0 0 3px rgba(143,32,39,.1); }
+    .send-button { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .7rem; justify-self: start; padding: .75rem 1.25rem; border: 1px solid #8f2027; border-radius: 999px; background: #8f2027; color: #fffaf2; font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(143,32,39,.18); transition: background .2s,border-color .2s,transform .2s,box-shadow .2s; }
+    .send-button-icon { display: grid; width: 1.45rem; height: 1.45rem; place-items: center; border-radius: 50%; background: rgba(255,250,242,.16); font-size: 1rem; transition: transform .2s; }
+    .send-button:hover:not(:disabled) { transform: translateY(-2px); border-color: #71171d; background: #71171d; box-shadow: 0 12px 24px rgba(143,32,39,.24); }.send-button:hover:not(:disabled) .send-button-icon { transform: translateX(2px); }
+    .send-button:focus-visible { outline: 3px solid rgba(143,32,39,.32); outline-offset: 3px; }.send-button:disabled { cursor: wait; opacity: .78; }
+    .send-button.is-sending .send-button-icon { width: 1rem; height: 1rem; border: 2px solid rgba(255,250,242,.42); border-top-color: #fffaf2; background: transparent; color: transparent; animation: send-spin .7s linear infinite; }
+    @keyframes send-spin { to { transform: rotate(360deg); } }
+    .form-message { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid transparent; border-radius: .65rem; font-size: .85rem; line-height: 1.5; }.success-message { border-color: #a5c5a0; background: #edf5e9; color: #365b36; }.error-message { border-color: #dfb8b5; background: #fbefed; color: #8f2027; }
+    .contact-right { display: grid; gap: 1rem; }.direct-card,.quick-contact-card { padding: 1.35rem; }.contact-channels { display: grid; margin-top: .8rem; }
+    .contact-row { display: flex; min-width: 0; align-items: center; gap: .8rem; padding: .8rem .15rem; border-bottom: 1px solid rgba(104,71,57,.11); color: inherit; text-decoration: none; transition: background .18s,padding .18s; }.contact-row:last-child { border-bottom: 0; }.contact-row:hover { padding-inline: .45rem; border-radius: .6rem; background: rgba(143,32,39,.045); }
+    .channel-icon { display: grid; width: 2.4rem; height: 2.4rem; flex: 0 0 2.4rem; place-items: center; border: 1px solid rgba(143,32,39,.12); border-radius: .7rem; background: #f3e9e1; color: #8f2027; }.channel-icon svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+    .channel-letter { font-family: "Manrope",sans-serif; font-size: .85rem; font-weight: 850; }.olj-icon { font-size: .67rem; letter-spacing: -.08em; }
+    .channel-copy { display: grid; min-width: 0; gap: .16rem; }.channel-copy strong { color: #29231f; font-size: .87rem; }.channel-copy small { overflow: hidden; color: #756b63; font-size: .73rem; text-overflow: ellipsis; white-space: nowrap; }
+    .channel-arrow { margin-left: auto; color: #8f2027; font-size: 1.1rem; transition: transform .18s; }.contact-row:hover .channel-arrow { transform: translateX(3px); }
+    .quick-contact-card p { margin: .75rem 0 1rem; color: #62584f; font-size: .87rem; line-height: 1.65; }.quick-contact-card > a { display: inline-flex; align-items: center; gap: .5rem; color: #8f2027; font-size: .82rem; font-weight: 800; text-decoration: none; }.quick-contact-card > a:hover { color: #71171d; }
+    @media (max-width: 850px) { .contact-layout { grid-template-columns: minmax(0,1fr); }.contact-right { grid-template-columns: minmax(0,1fr) minmax(15rem,.8fr); align-items: start; } }
+    @media (max-width: 620px) { .contact-right,.form-row { grid-template-columns: minmax(0,1fr); }.contact-heading h2 { font-size: clamp(2.7rem,13vw,4.2rem); }.direct-card,.quick-contact-card { padding: 1.15rem; } }
+    @media (prefers-reduced-motion: reduce) { .contact-row,.channel-arrow,.send-button,.form-field input,.form-field textarea { transition: none; }.send-button.is-sending .send-button-icon { animation-duration: 1.5s; } }
+  </style>
 </section>
 
 <script type="module">
@@ -197,92 +124,18 @@
   function initContact() {
     const section = document.querySelector("#contact");
     if (!section) return;
-
     initMessageForm();
     if (section.dataset.contactAnimationsInitialized === "true") return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
+    section.dataset.contactAnimationsInitialized = "true";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const heading = section.querySelector(".contact-heading");
     const left = section.querySelector(".contact-left");
     const right = section.querySelector(".contact-right");
-    const rows = section.querySelectorAll(".contact-row");
-
-    if (!left || !right) {
-      console.error("Contact: left/right panels not found.");
-      return;
-    }
-
-    section.dataset.contactAnimationsInitialized = "true";
-
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    if (heading) {
-      gsap.from(heading, {
-        y: 24,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: heading,
-          start: "top 90%",
-          toggleActions: "play none none reverse",
-        },
-      });
-    }
-
-    // Left info card slides in from the left, right form slides in from the right —
-    // they "meet in the middle"
-    gsap.from(left, {
-      x: -50,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: left,
-        start: "top 85%",
-        toggleActions: "play none none reverse",
-      },
-    });
-
-    gsap.from(right, {
-      x: 50,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: right,
-        start: "top 85%",
-        toggleActions: "play none none reverse",
-      },
-    });
-
-    // Individual contact rows (email, phone, location) stagger in slightly after the card
-    if (rows.length) {
-      gsap.from(rows, {
-        y: 12,
-        opacity: 0,
-        duration: 0.5,
-        ease: "power2.out",
-        stagger: 0.1,
-        delay: 0.2,
-        scrollTrigger: {
-          trigger: left,
-          start: "top 85%",
-          toggleActions: "play none none reverse",
-        },
-      });
-    }
+    if (heading) gsap.from(heading, { y: 20, opacity: 0, duration: .65, ease: "power2.out", scrollTrigger: { trigger: heading, start: "top 90%" } });
+    [left,right].forEach((panel) => panel && gsap.from(panel, { y: 18, opacity: 0, duration: .65, ease: "power2.out", scrollTrigger: { trigger: panel, start: "top 88%" } }));
   }
 
-  if (document.readyState === "complete") {
-    initContact();
-  } else {
-    window.addEventListener("load", initContact);
-  }
+  if (document.readyState === "complete") initContact();
+  else window.addEventListener("load", initContact);
   document.addEventListener("astro:page-load", initContact);
 </script>

@@ -1,330 +1,176 @@
-<section
-  id="home"
-  class="relative min-h-[100dvh] flex items-center overflow-hidden px-4 sm:px-6 py-24 sm:py-20 bg-black overflow-visible"
->
-  <div class="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-y-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-y-0">
+<section id="home" class="poster-hero relative min-h-[100svh] overflow-hidden px-5 pb-28 pt-24 sm:px-8 lg:px-12 lg:pt-28">
+  <div class="poster-frame relative mx-auto flex min-h-[calc(100svh-20rem)] max-w-[1500px] flex-col justify-center">
+    <div class="poster-name" aria-hidden="true">JULIE ANNE</div>
+    <div class="poster-edge poster-edge-left" aria-hidden="true">FULL STACK DEVELOPER</div>
+    <div class="poster-edge poster-edge-right" aria-hidden="true">DESIGN &middot; BUILD &middot; DEPLOY</div>
 
-    <!-- LEFT TEXT -->
-    <div class="text-center lg:text-left order-1 z-20">
-      <p class="hero-greeting mb-2 sm:mb-3 text-blue-400 text-sm sm:text-base md:text-lg uppercase tracking-[0.25em] sm:tracking-[0.3em]">
-        Digital Solutions
-      </p>
-
-      <h1 class="hero-title text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight text-white">
-        <span class="hero-title-line1"></span>
-        <span class="hero-title-line2 block text-blue-400"></span>
-      </h1>
+    <div class="poster-portrait order-1 z-10 mx-auto flex h-[48svh] min-h-[300px] max-h-[590px] items-end justify-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mx-0 lg:h-[82%] lg:max-h-none">
+      <img
+        src={`${import.meta.env.BASE_URL}profile.png`}
+        alt="Julie Anne De Los Reyes"
+        class="hero-pic h-full w-auto max-w-[90vw] object-contain object-bottom"
+      />
     </div>
 
-    <!-- IMAGE (pulsing) -->
-    <div class="order-2 z-10 -my-6 sm:-my-10 lg:-my-16 flex justify-center lg:col-start-2">
-      <div class="relative">
-        <!-- Glow (tibok) -->
-        <div class="hero-glow absolute inset-0 -z-10 rounded-full bg-blue-500/30 blur-[80px] sm:blur-[100px] lg:blur-[120px] scale-125 sm:scale-140 lg:scale-150"></div>
+    <div class="poster-date">
+      <span class="poster-status"><i aria-hidden="true"></i> AVAILABLE FOR OPPORTUNITIES</span>
+      <strong>FULL-STACK DEVELOPER</strong>
+      <span class="poster-location">PHILIPPINES &middot; REMOTE</span>
+      <span class="poster-note">WEB &middot; MOBILE &middot; BUSINESS SYSTEMS</span>
+    </div>
+  </div>
 
-        <div class="hero-image relative">
-          <img
-            src={`${import.meta.env.BASE_URL}profile.png`}
-            alt="Julie Anne"
-            class="hero-pic h-[20rem] sm:h-[28rem] md:h-[32rem] lg:h-[44rem] w-auto object-contain relative z-10 fade-bottom"
-          />
-        </div>
+  <div class="poster-actions fixed left-3 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-3 rounded-full px-2 py-3 sm:left-5 lg:absolute lg:left-8 lg:top-1/2 lg:translate-y-[-50%] lg:px-2 lg:py-3">
+    <a href="https://www.linkedin.com/in/julie-anne-de-los-reyes-7281b72b4" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="poster-icon">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.25 2.37 4.25 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+    </a>
+    <a href="mailto:julieannedelosreyes.work@gmail.com" aria-label="Email" class="poster-icon">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><path d="m5 8 7 5 7-5"/></svg>
+    </a>
+    <a href={`${import.meta.env.BASE_URL}DELOSREYES-CV.pdf`} target="_blank" rel="noopener noreferrer" aria-label="View resume" class="poster-icon poster-resume" title="View resume">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M8 13h8M8 17h8"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-marquee" aria-hidden="true">
+    <div class="hero-marquee-track">
+      <div class="hero-marquee-set">
+        <span>Full-Stack Development</span><span>Web &amp; Mobile Apps</span><span>Laravel &middot; MySQL &middot; Vue</span><span>UI/UX Design</span><span>AI-Powered Projects</span><span>Social Media Support</span><span>Data Entry &amp; Bookkeeping</span>
+      </div>
+      <div class="hero-marquee-set" aria-hidden="true">
+        <span>Full-Stack Development</span><span>Web &amp; Mobile Apps</span><span>Laravel &middot; MySQL &middot; Vue</span><span>UI/UX Design</span><span>AI-Powered Projects</span><span>Social Media Support</span><span>Data Entry &amp; Bookkeeping</span>
       </div>
     </div>
-
-    <style>
-      .fade-bottom {
-        -webkit-mask-image: linear-gradient(to bottom, black 92%, transparent 100%);
-        mask-image: linear-gradient(to bottom, black 92%, transparent 100%);
-      }
-
-      /* Blinking cursor for typing effect */
-      .hero-title.typing::after {
-        content: "|";
-        display: inline-block;
-        margin-left: 2px;
-        color: #60a5fa; /* text-blue-400 */
-        animation: blink 0.8s step-end infinite;
-      }
-
-      @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
-      }
-
-      /* "Tibok" heartbeat pulse for the glow behind the photo */
-      .hero-glow {
-        animation: tibok-glow 2.6s ease-in-out infinite;
-        transform-origin: center;
-      }
-
-      @keyframes tibok-glow {
-        0%, 100% { transform: scale(1.25); opacity: 0.75; }
-        50% { transform: scale(1.38); opacity: 1; }
-      }
-
-      @media (min-width: 1024px) {
-        @keyframes tibok-glow {
-          0%, 100% { transform: scale(1.5); opacity: 0.75; }
-          50% { transform: scale(1.65); opacity: 1; }
-        }
-      }
-
-      /* Subtle "tibok" scale on the photo itself, like a heartbeat */
-      .hero-pic {
-        animation: tibok-pic 2.6s ease-in-out infinite;
-        transform-origin: center bottom;
-      }
-
-      @keyframes tibok-pic {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.02); }
-      }
-
-      /* Gentle floating letters once revealed */
-      .hero-letter {
-        display: inline-block;
-        will-change: transform;
-      }
-
-      /* Push page content up on mobile/tablet so the fixed bottom bar
-         doesn't cover anything below the hero */
-      @media (max-width: 1023px) {
-        #home {
-          padding-bottom: 6.5rem;
-        }
-      }
-
-      /* Respect users who prefer reduced motion: turn off all custom motion */
-      @media (prefers-reduced-motion: reduce) {
-        .hero-title.typing::after {
-          animation: none;
-          opacity: 1;
-        }
-        .hero-glow,
-        .hero-pic,
-        .hero-letter {
-          animation: none !important;
-          transform: none !important;
-        }
-      }
-    </style>
-
-    <!-- RIGHT TEXT -->
-    <div class="hero-content text-center lg:text-right order-3 z-20 lg:col-start-3 px-2 sm:px-0">
-      <h2 class="hero-subtitle text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">
-        <span class="hero-subtitle-line1"></span>
-        <span class="hero-subtitle-line2 block text-blue-400"></span>
-      </h2>
-
-      <p class="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg leading-7 sm:leading-8 text-slate-300">
-        End-to-end web development and mobile solutions. Specializing in full-stack architecture, seamless user experiences, and scalable backend systems that drive business growth.
-      </p>
-    </div>
-
   </div>
 
-  <!-- SOCIAL + RESUME -->
-  <!-- Mobile/tablet: fixed to the bottom of the viewport, with a subtle
-       backdrop so it reads as a dedicated bar rather than floating text.
-       Desktop (lg+): back to absolute, sitting inside the hero like before. -->
-  <div class="fixed inset-x-0 bottom-0 z-30 flex items-center justify-center gap-3 border-t border-white/10 bg-black/70 px-4 py-4 backdrop-blur-md sm:gap-4 lg:absolute lg:inset-x-auto lg:bottom-10 lg:left-1/2 lg:z-20 lg:w-auto lg:-translate-x-1/2 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
-    <!-- LinkedIn -->
-    <a
-      href="https://www.linkedin.com/in/julie-anne-de-los-reyes-7281b72b4"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="LinkedIn"
-      class="glass-button flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl border border-white/10 text-white hover:-translate-y-1 hover:border-blue-400 hover:text-blue-400 transition"
-    >
-      <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.25 2.37 4.25 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/>
-      </svg>
-    </a>
-
-    <!-- Email -->
-    <a
-      href="mailto:delosreyesjulieanne199@gmail.com"
-      aria-label="Email"
-      class="glass-button flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl border border-white/10 text-white hover:-translate-y-1 hover:border-blue-400 hover:text-blue-400 transition"
-    >
-      <svg
-        class="h-5 w-5 sm:h-6 sm:w-6"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-      >
-        <path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/>
-        <path d="m5 8 7 5 7-5"/>
-      </svg>
-    </a>
-
-    <!-- Resume -->
-    <a
-      href={`${import.meta.env.BASE_URL}DELOSREYES-CV.pdf`}
-      target="_blank"
-      class="glass-button flex items-center gap-2 sm:gap-3 rounded-xl sm:rounded-2xl border border-blue-400 px-4 py-3 sm:px-6 sm:py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white hover:bg-blue-500/20 transition"
-    >
-      RESUME
-      <svg
-        class="h-4 w-4 sm:h-5 sm:w-5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
-        <path d="M14 2v5h5"/>
-      </svg>
-    </a>
-  </div>
+  <style>
+    .poster-hero {
+      --poster-ink: #8f1117;
+      --poster-cream: #f4efe5;
+      box-sizing: border-box;
+      display: flex;
+      height: 100svh;
+      min-height: 100svh;
+      max-height: 100svh;
+      flex-direction: column;
+      padding-top: clamp(5rem, 12vh, 7rem);
+      padding-bottom: 3.4rem;
+      color: #211b18;
+      background: linear-gradient(135deg, #f8f3ea 0%, #f4efe5 48%, #eee4d7 100%);
+      font-family: "DM Sans", sans-serif;
+    }
+    .poster-hero::before { position: absolute; z-index: 0; inset: 0; content: ""; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(143,32,39,.12), rgba(143,32,39,.045) 29%, transparent 56%), radial-gradient(ellipse at 12% 82%, rgba(226,189,138,.2), transparent 32%), radial-gradient(ellipse at 92% 18%, rgba(255,255,255,.7), transparent 35%); }
+    .poster-frame { z-index: 1; }
+    .poster-actions { z-index: 30; }
+    .hero-marquee { z-index: 25; }
+    .poster-frame { isolation: auto; flex: 1 1 0%; width: 100%; min-height: 0; }
+    .poster-name {
+      position: absolute; z-index: 1; top: 23%; left: 50%; width: 100%;
+      transform: translateX(-50%); color: var(--poster-ink); text-align: center;
+      font-family: Impact, "Arial Narrow", sans-serif; font-weight: 900;
+      font-size: clamp(6rem, 20vw, 22rem); line-height: .82; letter-spacing: -.025em;
+      white-space: nowrap; overflow: hidden;
+    }
+    .poster-portrait { position: relative; z-index: 2; }
+    .poster-portrait img { filter: saturate(.84) contrast(1.02); }
+    @media (min-width: 1024px) {
+      .poster-frame .poster-portrait { bottom: -3.4rem; height: calc(82% + 3.4rem); }
+    }
+    .poster-edge { position: absolute; z-index: 30; top: 43%; padding: .55rem .3rem; border: 1px solid rgba(143,17,23,.16); border-radius: 999px; background: rgba(244,239,229,.94); box-shadow: 0 5px 16px rgba(65,39,28,.08); color: var(--poster-ink); font-size: .72rem; font-weight: 900; letter-spacing: .18em; }
+    .poster-edge-left { left: 1.5%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; }
+    .poster-edge-right { right: 1.5%; transform: translateY(-50%); writing-mode: vertical-rl; }
+    .poster-edge-left::before,.poster-edge-right::before { width: 1px; height: 2.3rem; margin-bottom: .8rem; background: rgba(143,17,23,.55); content: ""; }
+    .poster-copy, .hero-content { color: #271f1b; }
+    .poster-copy h1, .hero-content h2 { color: var(--poster-ink); }
+    .poster-copy p:first-child, .hero-content > p:first-child { color: #594b43; }
+    .poster-date { position: absolute; z-index: 20; right: 0; bottom: .55rem; display: flex; max-width: 18rem; flex-direction: column; gap: .28rem; padding: .85rem 1rem; border: 1px solid rgba(143,17,23,.16); border-radius: .85rem; background: rgba(255,250,242,.9); box-shadow: 0 8px 24px rgba(65,39,28,.08); color: #62584f; text-align: left; backdrop-filter: blur(10px); }
+    .poster-date strong { color: #29231f; font-family: "Manrope",sans-serif; font-size: .84rem; font-weight: 850; letter-spacing: .04em; }
+    .poster-status { display: flex; align-items: center; gap: .42rem; color: var(--poster-ink); font-size: .62rem; font-weight: 850; letter-spacing: .12em; }
+    .poster-status i { width: .5rem; height: .5rem; flex: 0 0 .5rem; border-radius: 50%; background: #598144; box-shadow: 0 0 0 3px rgba(89,129,68,.13); }
+    .poster-location { color: #62584f; font-size: .67rem; font-weight: 750; letter-spacing: .08em; }
+    .poster-note { padding-top: .28rem; border-top: 1px solid rgba(104,71,57,.15); color: #8a7c71; font-size: .55rem; font-weight: 750; letter-spacing: .13em; }
+    .poster-actions { background: rgba(244,239,229,.9); border: 1px solid rgba(143,17,23,.12); backdrop-filter: blur(12px); }
+    .poster-icon { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgba(143,17,23,.28); border-radius: 999px; color: var(--poster-ink); transition: background .2s, color .2s, transform .2s; }
+    .poster-icon:hover { transform: translateY(-2px); background: var(--poster-ink); color: var(--poster-cream); }
+    .poster-resume { padding: 0; }
+    .hero-marquee { position: absolute; z-index: 25; right: 0; bottom: 0; left: 0; display: flex; height: 3.4rem; align-items: center; overflow: hidden; border-top: 1px solid rgba(255,250,242,.22); border-bottom: 1px solid rgba(255,250,242,.22); background: #8f2027; color: #fffaf2; }
+    .hero-marquee-track { display: flex; width: max-content; animation: hero-marquee-scroll 36s linear infinite; }
+    .hero-marquee-set { display: flex; flex: 0 0 auto; align-items: center; }
+    .hero-marquee-set span { display: inline-flex; align-items: center; gap: 2rem; padding: 0 1.5rem; color: #fffaf2; font-size: .66rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; white-space: nowrap; }
+    .hero-marquee-set span::after { width: .36rem; height: .36rem; content: ""; transform: rotate(45deg); background: #e5bd8a; }
+    .hero-marquee:hover .hero-marquee-track { animation-play-state: paused; }
+    @keyframes hero-marquee-scroll { to { transform: translateX(-50%); } }
+    .hero-title.typing::after { content: "|"; margin-left: 2px; animation: blink .8s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-letter { display: inline-block; }
+    @media (max-width: 1023px) {
+      .poster-frame { min-height: 0; }
+      .poster-name { top: 17%; font-size: clamp(4rem, 17vw, 10rem); letter-spacing: -.02em; }
+      .poster-edge { top: 45%; padding: .42rem .22rem; font-size: .5rem; letter-spacing: .12em; }
+      .poster-edge-left { left: 13%; }
+      .poster-edge-right { right: 13%; }
+      .poster-copy { text-align: center; margin-top: 1rem; }
+      .poster-copy p:last-child { margin-inline: auto; }
+      .hero-content { margin-inline: auto; text-align: center; }
+      .poster-date { right: .75rem; bottom: .5rem; max-width: 15rem; padding: .65rem .75rem; }
+      .poster-date strong { font-size: .75rem; }
+      .poster-status { font-size: .54rem; }
+      .poster-location { font-size: .58rem; }
+      .poster-note { font-size: .48rem; }
+      .poster-portrait { margin-top: 2.5rem; }
+    }
+    @media (max-width: 420px) {
+      .poster-name { top: 18%; font-size: clamp(3.75rem, 16vw, 6.25rem); letter-spacing: -.01em; }
+      .poster-portrait { height: 41svh; min-height: 260px; }
+      .poster-copy { margin-top: .5rem; }
+      .poster-copy h1 { font-size: 2.25rem; }
+      .hero-content { margin-top: .5rem; }
+      .hero-content h2 { font-size: 1.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-title.typing::after { animation: none; }.hero-marquee-track { animation: none; } }
+  </style>
 </section>
 
 <script type="module">
-  import Lenis from "lenis";
   import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
   import { TextPlugin } from "gsap/TextPlugin";
 
-  gsap.registerPlugin(ScrollTrigger, TextPlugin);
-
-  function wrapLetters(el, text) {
-    el.innerHTML = "";
-    const frag = document.createDocumentFragment();
-    text.split("").forEach((char) => {
-      const span = document.createElement("span");
-      span.className = "hero-letter";
-      span.textContent = char === " " ? "\u00A0" : char;
-      frag.appendChild(span);
-    });
-    el.appendChild(frag);
-    return el.querySelectorAll(".hero-letter");
-  }
-
-  function floatLetters(letters) {
-    letters.forEach((letter, i) => {
-      gsap.to(letter, {
-        y: -6,
-        duration: 1.6 + Math.random() * 0.8,
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true,
-        delay: i * 0.05,
-      });
-    });
-  }
+  gsap.registerPlugin(TextPlugin);
 
   function initHero() {
     const section = document.querySelector("#home");
     if (!section || section.dataset.heroInitialized === "true") return;
-
-    const greeting = document.querySelector(".hero-greeting");
-    const titleEl = document.querySelector(".hero-title");
-    const line1 = document.querySelector(".hero-title-line1");
-    const line2 = document.querySelector(".hero-title-line2");
-    const content = document.querySelector(".hero-content");
-    const subLine1 = document.querySelector(".hero-subtitle-line1");
-    const subLine2 = document.querySelector(".hero-subtitle-line2");
-
-    if (!greeting || !titleEl || !line1 || !line2 || !content || !subLine1 || !subLine2) {
-      console.error("Hero: one or more text elements not found in DOM yet.");
-      return;
-    }
-
     section.dataset.heroInitialized = "true";
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const greeting = section.querySelector(".hero-greeting");
+    const titleEl = section.querySelector(".hero-title");
+    const line1 = section.querySelector(".hero-title-line1");
+    const line2 = section.querySelector(".hero-title-line2");
+    const subLine1 = section.querySelector(".hero-subtitle-line1");
+    const subLine2 = section.querySelector(".hero-subtitle-line2");
+    const content = section.querySelector(".hero-content");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let lenis = null;
-    if (!prefersReducedMotion) {
-      lenis = new Lenis({
-        duration: 1.2,
-        smoothWheel: true,
-      });
+    if (!greeting || !titleEl || !line1 || !line2 || !subLine1 || !subLine2 || !content) return;
 
-      lenis.on("scroll", ScrollTrigger.update);
-
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-
-      gsap.ticker.lagSmoothing(0);
-    }
-
-    if (prefersReducedMotion) {
-      line1.textContent = "I'm";
-      line2.textContent = "Julie Anne";
-      subLine1.textContent = "Full Stack";
-      subLine2.textContent = "Developer";
-      gsap.set([greeting, content], { opacity: 1, x: 0, y: 0 });
+    if (reducedMotion) {
+      line1.textContent = "I'm"; line2.textContent = "Julie Anne";
+      subLine1.textContent = "Full Stack"; subLine2.textContent = "Developer";
       return;
     }
 
-    subLine1.textContent = "Full Stack";
-    subLine2.textContent = "Developer";
-    const subLetters = [
-      ...wrapLetters(subLine1, "Full Stack"),
-      ...wrapLetters(subLine2, "Developer"),
-    ];
-    gsap.set(subLetters, { opacity: 0, y: 20 });
-
     titleEl.classList.add("typing");
-
-    const tl = gsap.timeline({ delay: 0.3 });
-
-    tl.from(greeting, {
-      y: 30,
-      opacity: 0,
-      duration: 0.6,
-      ease: "power2.out",
-    })
-      .to(line1, {
-        duration: 0.5,
-        text: "I'm",
-        ease: "none",
-      })
-      .to(line2, {
-        duration: 1,
-        text: "Julie Anne",
-        ease: "none",
-      })
-      .call(() => {
-        titleEl.classList.remove("typing");
-        const line1Letters = wrapLetters(line1, "I'm");
-        const line2Letters = wrapLetters(line2, "Julie Anne");
-        floatLetters([...line1Letters, ...line2Letters]);
-      })
-      .from(
-        content,
-        {
-          x: 60,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power2.out",
-        },
-        "-=0.3"
-      )
-      .to(
-        subLetters,
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.04,
-          ease: "power2.out",
-          onComplete: () => floatLetters(subLetters),
-        },
-        "-=0.5"
-      );
+    gsap.timeline({ delay: .2 })
+      .from(greeting, { y: 20, opacity: 0, duration: .5, ease: "power2.out" })
+      .to(line1, { duration: .45, text: "I'm", ease: "none" })
+      .to(line2, { duration: .9, text: "Julie Anne", ease: "none" })
+      .to(subLine1, { duration: .6, text: "Full Stack", ease: "none" }, "-=.3")
+      .to(subLine2, { duration: .6, text: "Developer", ease: "none" }, "-=.3")
+      .call(() => titleEl.classList.remove("typing"))
+      .from(content, { y: 18, opacity: 0, duration: .55, ease: "power2.out" }, "-=.3");
   }
 
-  if (document.readyState === "complete") {
-    initHero();
-  } else {
-    window.addEventListener("load", initHero);
-  }
+  if (document.readyState === "complete") initHero();
+  else window.addEventListener("load", initHero);
   document.addEventListener("astro:page-load", initHero);
 </script>

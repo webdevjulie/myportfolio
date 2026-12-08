@@ -1,12 +1,17 @@
----
----
-
-<div id="loading-screen" class="loading-screen">
-  <div class="loading-text-wrap">
-    <span class="loading-text">FULL STACK DEVELOPER</span>
-  </div>
-  <div class="loading-btn" aria-label="Loading">
-    <span class="loading-spinner"></span>
+<div id="loading-screen" class="loading-screen" role="status" aria-live="polite" aria-label="Loading Julie Anne's portfolio">
+  <div class="loading-content">
+    <p class="loading-eyebrow"><span></span> JULIE ANNE <i>/</i> PORTFOLIO</p>
+    <div class="loading-text-wrap">
+      <h1 class="loading-text">Thoughtful digital<br /><span>experiences.</span></h1>
+    </div>
+    <p class="loading-description">Loading selected projects, development tools, and services built around real needs.</p>
+    <div class="loading-highlights" aria-hidden="true">
+      <span>Web &amp; mobile</span><span>Business systems</span><span>UI/UX concepts</span>
+    </div>
+    <div class="loading-status">
+      <div class="loading-track"><span></span></div>
+      <div class="loading-status-row"><span>PREPARING PORTFOLIO</span><span class="loading-spinner" aria-hidden="true"></span></div>
+    </div>
   </div>
 </div>
 
@@ -15,81 +20,40 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: #000;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2.5rem;
+    display: grid;
+    place-items: center;
     overflow: hidden;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 82% 20%, rgba(143,32,39,.08), transparent 32%), linear-gradient(135deg,#fbf7ef 0%,#f4efe5 58%,#eee4d7 100%);
+    color: #29231f;
+    transition: opacity .55s ease, visibility .55s ease;
   }
-
-  .loading-screen.hide {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .loading-text-wrap {
-    overflow: hidden;
-  }
-
-  .loading-text {
-    display: inline-block;
-    font-size: clamp(1.25rem, 4vw, 2.5rem);
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    color: #fff;
-    text-transform: uppercase;
-    transform: translateX(-120%);
-    opacity: 0;
-    animation: slideIn 0.9s ease forwards;
-    animation-delay: 0.2s;
-  }
-
-  @keyframes slideIn {
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  .loading-btn {
-    width: 64px;
-    height: 64px;
-    border-radius: 9999px;
-    border: 2px solid #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transform: scale(0.6);
-    animation: popIn 0.5s ease forwards;
-    animation-delay: 1.2s;
-  }
-
-  @keyframes popIn {
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  .loading-spinner {
-    width: 28px;
-    height: 28px;
-    border: 3px solid #000;
-    border-top: 3px solid #fff;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
+  .loading-screen::before,.loading-screen::after { position: absolute; width: 18rem; height: 18rem; border: 1px solid rgba(143,32,39,.1); border-radius: 50%; content: ""; pointer-events: none; }
+  .loading-screen::before { top: -10rem; right: -6rem; }
+  .loading-screen::after { bottom: -12rem; left: -6rem; width: 24rem; height: 24rem; }
+  .loading-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .loading-content { position: relative; z-index: 1; width: min(100%, 42rem); }
+  .loading-eyebrow { display: flex; align-items: center; gap: .55rem; margin: 0 0 1.3rem; color: #8f2027; font-size: .68rem; font-weight: 850; letter-spacing: .2em; }
+  .loading-eyebrow span { width: .48rem; height: .48rem; border-radius: 50%; background: #8f2027; box-shadow: 0 0 0 .28rem rgba(143,32,39,.1); }
+  .loading-eyebrow i { color: #b9a79a; font-style: normal; }
+  .loading-text-wrap { overflow: hidden; }
+  .loading-text { margin: 0; color: #29231f; font-family: "Manrope",sans-serif; font-size: clamp(2.8rem,8vw,5.5rem); font-weight: 800; letter-spacing: -.07em; line-height: .98; transform: translateY(28px); opacity: 0; animation: loading-title-in .7s cubic-bezier(.2,.75,.25,1) .12s forwards; }
+  .loading-text span { color: #8f2027; }
+  .loading-description { max-width: 34rem; margin: 1.25rem 0 0; color: #62584f; font-size: clamp(.92rem,2vw,1.05rem); line-height: 1.7; opacity: 0; animation: loading-fade-in .55s ease .48s forwards; }
+  .loading-highlights { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.35rem; opacity: 0; animation: loading-fade-in .55s ease .65s forwards; }
+  .loading-highlights span { padding: .48rem .72rem; border: 1px solid rgba(104,71,57,.17); border-radius: 999px; background: rgba(255,255,255,.48); color: #514741; font-size: .72rem; font-weight: 700; }
+  .loading-highlights span::before { display: inline-block; width: .35rem; height: .35rem; margin: 0 .45rem .08rem 0; border-radius: 50%; background: #8f2027; content: ""; }
+  .loading-status { max-width: 21rem; margin-top: 2rem; opacity: 0; animation: loading-fade-in .5s ease .75s forwards; }
+  .loading-track { height: .25rem; overflow: hidden; border-radius: 999px; background: rgba(143,32,39,.12); }
+  .loading-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: #8f2027; animation: loading-progress 2.1s cubic-bezier(.3,.65,.35,1) .15s forwards; }
+  .loading-status-row { display: flex; align-items: center; justify-content: space-between; margin-top: .7rem; color: #8b7d72; font-size: .58rem; font-weight: 800; letter-spacing: .17em; }
+  .loading-spinner { width: .9rem; height: .9rem; border: 2px solid rgba(143,32,39,.2); border-top-color: #8f2027; border-radius: 50%; animation: loading-spin .75s linear infinite; }
+  @keyframes loading-title-in { to { transform: translateY(0); opacity: 1; } }
+  @keyframes loading-fade-in { to { opacity: 1; } }
+  @keyframes loading-progress { to { width: 100%; } }
+  @keyframes loading-spin { to { transform: rotate(360deg); } }
+  @media (max-width: 480px) { .loading-screen { padding: 1.4rem; }.loading-eyebrow { font-size: .58rem; }.loading-status { max-width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .loading-text,.loading-description,.loading-highlights,.loading-status { animation: none; opacity: 1; transform: none; }.loading-track span { width: 100%; animation: none; }.loading-spinner { animation: none; } }
 </style>
 
 <script is:inline>
@@ -109,16 +73,11 @@
 
     const startHideTimer = () => {
       if (hideTimer) return;
-      // Start after HTML is ready instead of waiting for every mobile resource to load.
       hideTimer = window.setTimeout(hideLoadingScreen, 2200);
     };
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", startHideTimer, { once: true });
-    } else {
-      startHideTimer();
-    }
-
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startHideTimer, { once: true });
+    else startHideTimer();
     window.addEventListener("load", startHideTimer, { once: true });
     failsafeTimer = window.setTimeout(hideLoadingScreen, 5000);
   })();

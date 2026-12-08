@@ -1,425 +1,138 @@
-<style>
-  .dark-blue { background: #0a0e1a; }
+---
+const icon = (folder, file = `${folder}-original.svg`) =>
+  `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${folder}/${file}`;
 
-  .glass-card {
-    background: rgba(15, 23, 42, 0.62);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 18px;
-    box-shadow:
-      0 8px 24px rgba(0, 0, 0, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    position: relative;
-    overflow: hidden;
-    transform-style: preserve-3d;
-    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  }
+const categories = [
+  {
+    title: "Development",
+    symbol: "</>",
+    tools: [
+      { name: "HTML5", src: icon("html5") },
+      { name: "CSS3", src: icon("css3") },
+      { name: "JavaScript", src: icon("javascript") },
+      { name: "React", src: icon("react") },
+      { name: "Vue", src: icon("vuejs") },
+      { name: "Astro", src: icon("astro") },
+      { name: "Flutter", src: icon("flutter") },
+      { name: "Dart", src: icon("dart") },
+      { name: "Bootstrap", src: icon("bootstrap") },
+      { name: "Tailwind CSS", src: icon("tailwindcss") },
+      { name: "Node.js", src: icon("nodejs") },
+      { name: "PHP", src: icon("php") },
+      { name: "Laravel", src: icon("laravel") },
+      { name: "C", src: icon("c", "c-original.svg") },
+      { name: "C++", src: icon("cplusplus", "cplusplus-original.svg") },
+      { name: "Python", src: icon("python") },
+      { name: "Git", src: icon("git") },
+      { name: "Postman", src: icon("postman") },
+    ],
+  },
+  {
+    title: "Deployment & Hosting",
+    symbol: "deploy",
+    tools: [
+      { name: "Vercel", icon: "vercel" },
+      { name: "Hostinger", icon: "hostinger" },
+    ],
+  },
+  {
+    title: "AI Tools",
+    symbol: "✦",
+    tools: [
+      { name: "Lovable", icon: "lovable" },
+      { name: "Claude", icon: "claude" },
+      { name: "Codex", icon: "codex" },
+      { name: "ChatGPT", icon: "chatgpt" },
+      { name: "DeepSeek", icon: "deepseek" },
+      { name: "More AI tools", icon: "more" },
+    ],
+  },
+  {
+    title: "Data & Databases",
+    symbol: "▤",
+    tools: [
+      { name: "MySQL", src: icon("mysql") },
+      { name: "PostgreSQL", src: icon("postgresql") },
+      { name: "MongoDB", src: icon("mongodb") },
+      { name: "SQLite", src: icon("sqlite") },
+      { name: "Firebase", src: icon("firebase", "firebase-plain.svg") },
+      { name: "JSON", src: icon("json", "json-plain.svg") },
+    ],
+  },
+  {
+    title: "Design & Productivity",
+    symbol: "✎",
+    tools: [
+      { name: "Figma", src: icon("figma") },
+      { name: "Canva", src: icon("canva") },
+      { name: "Excel", icon: "excel" },
+      { name: "Google Sheets", icon: "sheets" },
+    ],
+  },
+];
+---
 
-  .glass-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.06),
-      transparent 55%
-    );
-    pointer-events: none;
-  }
+<section id="skills" class="tools-section py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <header class="tools-heading mb-10 sm:mb-12">
+      <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.24em] text-[#8f1117]">My workflow</p>
+      <h2 class="mb-3 text-4xl font-black uppercase tracking-tight text-[#271f1b] sm:text-5xl md:text-6xl">Tools I Use</h2>
+      <p class="max-w-2xl text-sm leading-6 text-[#76675e] sm:text-base">A flexible toolkit for building websites, creating digital experiences, and bringing ideas to life.</p>
+    </header>
 
-  .glass-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      circle at var(--glint-x, 50%) var(--glint-y, 0%),
-      rgba(34, 211, 238, 0.12),
-      transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-  }
-
-  .glass-card:hover {
-    background: rgba(15, 23, 42, 0.82);
-    border-color: rgba(103, 232, 249, 0.42);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-  }
-
-  .glass-card.tilting {
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
-  }
-
-  .glass-card.tilting::after {
-    opacity: 1;
-  }
-
-  /* Video background */
-  .video-bg-section {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .video-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-  }
-
-  .video-bg-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(10, 14, 26, 0.82);
-    z-index: 1;
-  }
-
-  .video-bg-section > .content-layer {
-    position: relative;
-    z-index: 2;
-  }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.875rem;
-    max-width: 62rem;
-    margin-inline: auto;
-  }
-
-  .skills-row {
-    display: contents;
-  }
-
-  .skill-card {
-    width: 100%;
-    min-width: 0;
-    height: 7.5rem;
-    gap: 0.75rem;
-    padding: 1rem 0.5rem;
-  }
-
-  .skill-card img,
-  .skill-card svg {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .skill-card p {
-    margin: 0;
-    color: #e2e8f0;
-    font-size: 0.8rem;
-    font-weight: 500;
-    line-height: 1.25;
-    text-align: center;
-  }
-
-  @media (min-width: 480px) {
-    .skills-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 640px) {
-    .skills-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .skills-grid {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-  }
-</style>
-
-<section id="skills" class="py-14 sm:py-20 video-bg-section">
-  <video class="video-bg" autoplay muted loop playsinline>
-    <source src={`${import.meta.env.BASE_URL}VID.mp4`} type="video/mp4" />
-  </video>
-  <div class="video-bg-overlay"></div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 content-layer">
-    <div class="text-center mb-9 sm:mb-12 skills-heading">
-      <h2 class="mb-3 text-3xl sm:text-4xl font-bold md:text-5xl text-white">
-        TECH <span class="text-cyan-400">STACK</span>
-      </h2>
-      <p class="mx-auto max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
-        Technologies and tools I use to build and test digital experiences.
-      </p>
-    </div>
-
-    <div class="skills-grid">
-
-      <!-- Row 1 -->
-      <div class="skills-row">
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">HTML5</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">CSS3</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">JavaScript</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">React</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Vue</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://astro.build/assets/press/astro-icon-light.svg" alt="Astro Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Astro</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Flutter</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="Dart Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Dart</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Bootstrap</p>
-        </div>
-      </div>
-
-      <!-- Row 2 -->
-      <div class="skills-row">
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">TailwindCSS</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Node.js</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">PHP</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Laravel</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">MySQL</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">PostgreSQL</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">MongoDB</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQLite Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">SQLite</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Git</p>
-        </div>
-      </div>
-
-      <!-- Row 3 -->
-      <div class="skills-row">
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Figma</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Canva Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Canva</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">C</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">C++</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Python</p>
-        </div>
-      </div>
-
-      <!-- Row 4 -->
-      <div class="skills-row">
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Firebase</p>
-        </div>
-      </div>
-
-      <!-- Row 5 -->
-      <div class="skills-row">
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Postman</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/json/json-plain.svg" alt="JSON Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">JSON</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <svg viewBox="0 0 48 48" role="img" aria-label="Microsoft Excel Logo" class="h-9 w-9">
-            <rect x="14" y="4" width="30" height="40" rx="3" fill="#21a366" />
-            <path d="M14 8a4 4 0 0 1 4-4h22v8H14z" fill="#33c481" />
-            <path d="M29 17h11v3H29zm0 7h11v3H29zm0 7h11v3H29z" fill="#fff" opacity=".85" />
-            <rect x="4" y="11" width="27" height="26" rx="3" fill="#107c41" />
-            <path d="m11 17 4.5 6.7L20 17h4l-6.4 9 6.4 9h-4l-4.5-6.7L11 35H7l6.4-9L7 17z" fill="#fff" />
-          </svg>
-          <p class="text-gray-300 mt-2">Excel</p>
-        </div>
-        <div class="skill-card glass-card flex flex-col items-center justify-center">
-          <img src="https://cdn.simpleicons.org/googlesheets/34A853" alt="Google Sheets Logo" class="object-contain" />
-          <p class="text-gray-300 mt-2">Google Sheets</p>
-        </div>
-      </div>
-
+    <div class="tools-grid">
+      {categories.map((category) => (
+        <article class="tool-group">
+          <h3><span class="group-mark" aria-hidden="true">{category.symbol === "deploy" ? <svg viewBox="0 0 24 24"><path d="M7 17h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 10a3.5 3.5 0 0 0 1 7Z" /><path d="m12 15 0-7m-3 3 3-3 3 3" /></svg> : category.symbol}</span>{category.title}</h3>
+          <div class="tool-list">
+            {category.tools.map((tool) => (
+              <span class="tool-chip">
+                {tool.src ? (
+                  <img src={tool.src} alt="" loading="lazy" />
+                ) : tool.icon ? (
+                  <span class={`tool-symbol tool-${tool.icon}`} aria-hidden="true">
+                    {tool.icon === "lovable" && <svg viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.2-8 11-8 11Z" /></svg>}
+                    {tool.icon === "claude" && <svg viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8m0-14.2-2.8 2.8m-8.6 8.6-2.8 2.8" /><circle cx="12" cy="12" r="3.2" /></svg>}
+                    {tool.icon === "codex" && <svg viewBox="0 0 24 24"><path d="m8 5-7 7 7 7m8-14 7 7-7 7m-3-15-2 16" /></svg>}
+                    {tool.icon === "chatgpt" && <svg viewBox="0 0 24 24"><path d="M8.2 4.2a4.1 4.1 0 0 1 7.2 1.1 4.1 4.1 0 0 1 4.1 6.1 4.1 4.1 0 0 1-2.1 6.9 4.1 4.1 0 0 1-7.2 1.1 4.1 4.1 0 0 1-4.1-6.1 4.1 4.1 0 0 1 2.1-6.9Z" /><path d="m8 8 8 8m1-7-9 5m6-9v11" /></svg>}
+                    {tool.icon === "deepseek" && <svg viewBox="0 0 24 24"><path d="M3 14c2-4 5-6 8-5 2 .7 2 3 4 3 2 0 3-2 6-2-1 4-4 7-8 7H7l-4 2 1-5Z" /><circle cx="16" cy="12" r=".7" /></svg>}
+                    {tool.icon === "more" && <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4" /></svg>}
+                    {tool.icon === "excel" && <svg viewBox="0 0 24 24"><rect x="3" y="2.5" width="18" height="19" rx="2" /><path d="M8 8h10M8 12h10M8 16h10M5.5 8v.1m0 3.9v.1m0 3.9v.1" /><path d="m5 7 3 5-3 5m3-10-3 5 3 5" /></svg>}
+                    {tool.icon === "sheets" && <svg viewBox="0 0 24 24"><path d="M6 2.5h8l4 4V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z" /><path d="M14 2.5v4h4M8 10h7M8 13h7M8 16h7M8 19h7M11 10v9m4-9v9" /></svg>}
+                    {tool.icon === "vercel" && <svg viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3Z" /></svg>}
+                    {tool.icon === "hostinger" && <svg viewBox="0 0 24 24"><path d="M3 18V6h4l5 6 5-6h4v12h-4v-6l-5 5-5-5v6H3Z" /></svg>}
+                  </span>
+                ) : (
+                  <span class="tool-fallback" aria-hidden="true">{tool.mark}</span>
+                )}
+                {tool.name}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
     </div>
   </div>
+
+  <style>
+    .tools-section { background: #f4efe5; color: #271f1b; }
+    .tools-heading { max-width: 72rem; margin-inline: auto; }
+    .tools-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .tool-group { min-width: 0; padding: 1.35rem; border: 1px solid rgba(81,67,61,.2); border-radius: 1.1rem; background: rgba(255,255,255,.35); transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+    .tool-group:hover { border-color: rgba(143,17,23,.35); background: rgba(255,255,255,.62); transform: translateY(-2px); }
+    .tool-group h3 { display: flex; align-items: center; gap: .6rem; margin: 0 0 1rem; color: #8f1117; font-size: .72rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .group-mark { display: grid; min-width: 1.15rem; place-items: center; font-size: .9rem; line-height: 1; }
+    .group-mark svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tool-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tool-chip { display: inline-flex; min-height: 2.15rem; align-items: center; gap: .48rem; padding: .38rem .72rem; border: 1px solid rgba(81,67,61,.2); border-radius: 999px; background: rgba(255,255,255,.55); color: #51433d; font-size: .76rem; font-weight: 650; line-height: 1.2; transition: border-color .18s, background .18s, transform .18s; }
+    .tool-chip:hover { transform: translateY(-1px); border-color: rgba(143,17,23,.3); background: #fff; }
+    .tool-chip > img,.tool-fallback { display: grid; width: 1.15rem; height: 1.15rem; flex: 0 0 1.15rem; place-items: center; object-fit: contain; }
+    .tool-symbol { display: grid; width: 1.15rem; height: 1.15rem; flex: 0 0 1.15rem; place-items: center; color: #8f2027; }
+    .tool-symbol svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tool-vercel svg { fill: #29231f; stroke: #29231f; stroke-width: .5; }
+    .tool-hostinger { color: #673ab7; }.tool-excel { color: #17864b; }.tool-sheets { color: #188038; }.tool-claude { color: #b45a35; }.tool-chatgpt { color: #16836a; }.tool-deepseek { color: #426be6; }.tool-lovable { color: #db4e82; }
+    .tool-fallback { border-radius: .34rem; background: #f1e4dc; color: #8f2027; font-family: "Manrope",sans-serif; font-size: .57rem; font-weight: 850; letter-spacing: -.04em; }
+    @media (min-width: 700px) { .tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }.tool-group { padding: 1.5rem; } }
+    @media (prefers-reduced-motion: reduce) { .tool-group,.tool-chip { transition: none; } }
+  </style>
 </section>
-
-<script type="module">
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  function initSkills() {
-    const section = document.querySelector("#skills");
-    if (!section || section.dataset.skillsInitialized === "true") return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    // Detect touch/coarse-pointer devices (phones, tablets) — the tilt
-    // effect depends on continuous mousemove, which doesn't fire the same
-    // way on touch, and can leave a card stuck mid-tilt after a tap.
-    const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-
-    const heading = section.querySelector(".skills-heading");
-    const cards = section.querySelectorAll(".skill-card");
-
-    if (!cards.length) {
-      console.error("Skills: no .skill-card elements found.");
-      return;
-    }
-
-    section.dataset.skillsInitialized = "true";
-
-    // ---- 3D tilt-on-hover, follows the mouse. Skipped entirely on
-    // touch devices so cards don't get stuck tilted after a tap. ----
-    if (!isTouchDevice) {
-      cards.forEach((card) => {
-        const quickRotX = gsap.quickTo(card, "rotationX", { duration: 0.4, ease: "power2.out" });
-        const quickRotY = gsap.quickTo(card, "rotationY", { duration: 0.4, ease: "power2.out" });
-
-        card.style.perspective = "600px";
-
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width;   // 0 -> 1
-          const py = (e.clientY - rect.top) / rect.height;   // 0 -> 1
-
-          quickRotY((px - 0.5) * 8);   // tilt left/right
-          quickRotX(-(py - 0.5) * 8);  // tilt up/down
-
-          card.style.setProperty("--glint-x", `${px * 100}%`);
-          card.style.setProperty("--glint-y", `${py * 100}%`);
-          card.classList.add("tilting");
-        });
-
-        card.addEventListener("mouseleave", () => {
-          quickRotX(0);
-          quickRotY(0);
-          card.classList.remove("tilting");
-        });
-      });
-    }
-
-    if (prefersReducedMotion) {
-      return; // skip entrance animation, cards remain visible as-is
-    }
-
-    if (heading) {
-      gsap.from(heading, {
-        y: 24,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: heading,
-          start: "top 90%",
-          toggleActions: "play none none reverse",
-        },
-      });
-    }
-
-    const grid = section.querySelector(".skills-grid");
-    const gridCards = grid?.querySelectorAll(".skill-card");
-    if (grid && gridCards?.length) {
-      gsap.fromTo(
-        gridCards,
-        {
-          opacity: 0,
-          y: 16,
-          scale: 0.96,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.55,
-          ease: "power2.out",
-          stagger: {
-            each: 0.045,
-          },
-          scrollTrigger: {
-            trigger: grid,
-            start: "top 90%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    }
-
-    // Failsafe: if ScrollTrigger somehow never fires for the grid (e.g. it's
-    // already in view before the observer attaches on some mobile browsers),
-    // force everything visible after a short delay so nothing stays hidden.
-    setTimeout(() => {
-      cards.forEach((card) => {
-        gsap.set(card, { clearProps: "opacity,filter,scale,rotation" });
-      });
-    }, 3000);
-  }
-
-  if (document.readyState === "complete") {
-    initSkills();
-  } else {
-    window.addEventListener("load", initSkills);
-  }
-  document.addEventListener("astro:page-load", initSkills);
-</script>

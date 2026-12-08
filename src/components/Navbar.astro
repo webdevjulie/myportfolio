@@ -1,38 +1,38 @@
-<nav class="fixed top-4 left-1/2 z-50 h-auto w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl border border-cyan-400/20 bg-slate-950/80 shadow-[0_0_40px_-15px_rgba(34,211,238,0.4)] backdrop-blur-2xl md:top-1/2 md:left-4 md:w-auto md:max-w-none md:-translate-x-0 md:-translate-y-1/2 md:bg-slate-950/50">
-  <div class="flex flex-row items-center justify-between gap-4 px-5 py-3 md:flex-col md:gap-8 md:px-6 md:py-8">
-    <a href="#home" class="group flex flex-row items-center gap-2 font-bold tracking-tight text-white transition-colors hover:text-blue-400 md:flex-col md:gap-1.5">
-      <div class="flex items-center justify-center h-10 w-10 rounded-lg border border-blue-400 bg-blue-400/10">
-        <svg class="h-5 w-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="7 8 3 12 7 16"></polyline>
-          <polyline points="17 8 21 12 17 16"></polyline>
-          <line x1="14" y1="4" x2="10" y2="20"></line>
-        </svg>
+<nav class="site-nav fixed top-3 left-1/2 z-50 h-auto w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border px-3 shadow-lg backdrop-blur-2xl sm:top-5 sm:w-[calc(100%-3rem)] sm:px-5">
+  <div class="flex min-h-14 items-center justify-between gap-3 py-2 sm:min-h-16 sm:gap-6">
+    <a href="#home" class="group flex shrink-0 items-center gap-2.5 font-bold tracking-tight transition-colors">
+      <div class="flex h-9 w-9 items-center justify-center rounded-xl border">
+        <span class="text-sm font-black">J</span>
       </div>
-      <span class="text-[10px] uppercase tracking-wider font-semibold">Julie</span>
+      <span class="text-xs uppercase tracking-[0.16em] sm:text-sm">Julie Anne</span>
     </a>
 
-    <div id="nav-links" class="relative hidden flex-col items-center gap-8 md:flex">
+    <div id="nav-links" class="relative hidden items-center gap-5 sm:gap-8 md:flex">
       <a href="#about" class="nav-link" data-index="01"><span class="link-text">About</span></a>
       <a href="#projects" class="nav-link" data-index="02"><span class="link-text">Projects</span></a>
       <a href="#services" class="nav-link" data-index="03"><span class="link-text">Services</span></a>
       <a href="#contact" class="nav-link" data-index="04"><span class="link-text">Contact</span></a>
       <!-- <a href="#faqs" class="nav-link" data-index="05"><span class="link-text">FAQs</span></a> -->
 
-      <!-- shared morphing indicator (vertical) -->
-      <span id="magnetic-indicator" class="pointer-events-none absolute left-[-6px] h-0 w-[1.5px] rounded-full bg-cyan-400 opacity-0 shadow-[0_0_8px_1px_rgba(34,211,238,0.6)] transition-[opacity] duration-200"></span>
+      <span id="magnetic-indicator" class="pointer-events-none absolute bottom-[-8px] left-0 h-[2px] w-0 rounded-full opacity-0 transition-[opacity] duration-200"></span>
     </div>
+
+    <button id="theme-toggle" class="theme-toggle ml-auto md:ml-0" type="button" aria-label="Enable dark mode" aria-pressed="false" title="Enable dark mode">
+      <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z"/></svg>
+    </button>
 
     <!-- Mobile menu button -->
     <button id="menu-btn" class="relative flex h-10 w-10 flex-col items-center justify-center gap-[5px] md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span id="bar-top" class="h-[2px] w-6 origin-center rounded-full bg-cyan-400 transition-transform duration-300"></span>
-      <span id="bar-middle" class="h-[2px] w-6 origin-center rounded-full bg-cyan-400 transition-opacity duration-300"></span>
-      <span id="bar-bottom" class="h-[2px] w-6 origin-center rounded-full bg-cyan-400 transition-transform duration-300"></span>
+      <span id="bar-top" class="h-[2px] w-6 origin-center rounded-full bg-[#8f1117] transition-transform duration-300"></span>
+      <span id="bar-middle" class="h-[2px] w-6 origin-center rounded-full bg-[#8f1117] transition-opacity duration-300"></span>
+      <span id="bar-bottom" class="h-[2px] w-6 origin-center rounded-full bg-[#8f1117] transition-transform duration-300"></span>
     </button>
   </div>
 </nav>
 
 <!-- Fullscreen mobile overlay -->
-<div id="mobile-menu" class="pointer-events-none fixed inset-0 z-40 flex flex-col justify-center bg-slate-950/98 px-8 opacity-0 backdrop-blur-2xl transition-opacity duration-300 md:hidden">
+<div id="mobile-menu" class="mobile-menu pointer-events-none fixed inset-0 z-40 flex flex-col justify-center px-8 opacity-0 backdrop-blur-2xl transition-opacity duration-300 md:hidden">
   <div class="flex flex-col gap-6">
     <a href="#about" class="mobile-link" data-index="01">About</a>
     <a href="#projects" class="mobile-link" data-index="02">Projects</a>
@@ -43,7 +43,15 @@
 </div>
 
 <style>
-  .nav-link {
+  .site-nav { border-color: rgba(143,17,23,.16); background: rgba(244,239,229,.94); color: #8f1117; }
+  .mobile-menu { background: rgba(244,239,229,.98); }
+  .site-nav a { color: #51433d; }
+  .site-nav a:hover { color: #8f1117; }
+  .theme-toggle { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 2.5rem; place-items: center; border: 1px solid rgba(143,17,23,.2); border-radius: 999px; background: rgba(255,255,255,.48); color: #8f2027; cursor: pointer; transition: background .2s, transform .2s; }
+  .theme-toggle:hover { transform: translateY(-1px); background: rgba(143,17,23,.08); }
+  .theme-toggle svg { width: 1.2rem; height: 1.2rem; }
+  .theme-moon { display: none; }
+  .site-nav .nav-link {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -52,21 +60,21 @@
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1;
-    color: rgb(203 213 225);
+    color: #51433d;
     isolation: isolate;
   }
   .nav-link::before {
     content: attr(data-index);
-    font-family: monospace;
+    font-family: "DM Sans", sans-serif;
     font-size: 0.65rem;
-    color: rgb(34 211 238 / 0.5);
+    color: rgb(143 17 23 / 0.48);
     transition: color 0.25s ease;
   }
   .nav-link:hover {
-    color: rgb(34 211 238);
+    color: #8f1117;
   }
   .nav-link:hover::before {
-    color: rgb(34 211 238 / 0.9);
+    color: rgb(143 17 23 / 0.9);
   }
   .link-text {
     display: inline-block;
@@ -75,8 +83,9 @@
   }
 
   #magnetic-indicator {
-    transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background: #8f1117;
+    transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                 opacity 0.2s ease;
   }
 
@@ -84,10 +93,10 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: monospace;
+    font-family: "DM Sans", sans-serif;
     font-size: 2rem;
     font-weight: 700;
-    color: white;
+    color: #8f1117;
     opacity: 0;
     transform: translateY(16px);
     transition: opacity 0.4s ease, transform 0.4s ease;
@@ -95,7 +104,7 @@
   .mobile-link::before {
     content: attr(data-index);
     font-size: 0.9rem;
-    color: rgb(34 211 238);
+    color: rgb(143 17 23);
   }
   #mobile-menu.is-open .mobile-link {
     opacity: 1;
@@ -108,6 +117,24 @@
 </style>
 
 <script>
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    const syncThemeButton = () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      themeToggle.setAttribute('aria-label', isDark ? 'Enable light mode' : 'Enable dark mode');
+      themeToggle.setAttribute('title', isDark ? 'Enable light mode' : 'Enable dark mode');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    };
+
+    syncThemeButton();
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem('theme', nextTheme);
+      syncThemeButton();
+    });
+  }
+
   // ---- Magnetic indicator + text pull (vertical nav) ----
   const navLinksContainer = document.getElementById('nav-links');
   const indicator = document.getElementById('magnetic-indicator');
@@ -120,8 +147,8 @@
     const moveIndicatorTo = (el: HTMLElement) => {
       const containerRect = navLinksContainer.getBoundingClientRect();
       const rect = el.getBoundingClientRect();
-      indicator.style.top = `${rect.top - containerRect.top}px`;
-      indicator.style.height = `${rect.height}px`;
+      indicator.style.left = `${rect.left - containerRect.left}px`;
+      indicator.style.width = `${rect.width}px`;
       indicator.style.opacity = '1';
     };
 

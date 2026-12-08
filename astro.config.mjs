@@ -3,8 +3,7 @@ import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://webdevjulie.github.io",
-  base: "/myportfolio/",
+  // Vercel serves the site at the domain root; do not use the old GitHub Pages subpath.
   output: "static",
 
   devToolbar: {
