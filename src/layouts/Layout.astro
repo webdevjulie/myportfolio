@@ -9,7 +9,7 @@ const { title = "Julie Anne De Los Reyes | Portfolio" } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -21,8 +21,7 @@ const { title = "Julie Anne De Los Reyes | Portfolio" } = Astro.props;
     />
     <script is:inline>
       const savedTheme = localStorage.getItem("theme");
-      const systemTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      const theme = savedTheme || systemTheme;
+      const theme = savedTheme || "light";
       document.documentElement.setAttribute("data-theme", theme);
     </script>
     <title>{title}</title>

@@ -160,6 +160,13 @@ const figmaProjects = [
     href: "https://www.figma.com/design/1WfPBhYBQvfwzjv6iOP7QH/TOURISM-WEBSITE-AND-APP-WIREFRAME?t=PxXAElAGnZssC2De-0",
     preview: "tourism",
   },
+  {
+    title: "ERP Management System",
+    description: "A Figma concept for an ERP management experience, bringing business operations and key information into a clear, centralized interface.",
+    tags: ["Figma", "ERP", "Dashboard UI/UX"],
+    href: "https://www.figma.com/design/t9RHocBPHj0OkVrwXkqHvD/ERP-Management-System?node-id=0-1&p=f&t=ZKyPxVTWX9IEM6pq-0",
+    preview: "erp",
+  },
 ];
 ---
 
@@ -239,6 +246,18 @@ const figmaProjects = [
                   <div class="tourism-sky"><span class="tourism-sun"></span><span class="tourism-mountain mountain-back"></span><span class="tourism-mountain mountain-front"></span><div class="tourism-nav"><b>lakbay</b><span>Explore &nbsp; Places &nbsp; About</span></div><div class="tourism-title"><small>FIND YOUR NEXT ADVENTURE</small><strong>Discover<br />the Philippines</strong><i>Explore destinations &rarr;</i></div></div>
                   <div class="tourism-footer"><b>ISLANDS &middot; CULTURE &middot; ADVENTURE</b><span>01 / 08</span></div>
                 </>}
+                {project.preview === "erp" && <>
+                  <div class="erp-layout">
+                    <aside class="erp-sidebar"><b>orbit<span>ERP</span></b><i class="active"></i><i></i><i></i><i></i><i></i></aside>
+                    <div class="erp-main">
+                      <div class="erp-topbar"><span>Overview</span><i>JD</i></div>
+                      <small>MONDAY, 08 DECEMBER</small>
+                      <strong>Business overview</strong>
+                      <div class="erp-metrics"><i><small>Total revenue</small><b>₱248,560</b><span>↗ 12.8%</span></i><i><small>Orders</small><b>1,284</b><span>↗ 8.2%</span></i><i><small>Customers</small><b>856</b><span>↗ 4.6%</span></i></div>
+                      <div class="erp-chart"><b>Revenue overview</b><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    </div>
+                  </div>
+                </>}
               </div>
             </div>
             <div class={`project-text md:col-span-8 ${index % 2 === 1 ? "md:order-1" : ""}`}>
@@ -292,6 +311,7 @@ const figmaProjects = [
     .preview-tourism { padding: .6rem; background: #fdfaf5; }.tourism-sky { position: relative; flex: 1; overflow: hidden; border-radius: .65rem; background: linear-gradient(180deg,#d9e4df,#f0d8b4); }.tourism-sun { position: absolute; top: 22%; right: 18%; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #f6e5bb; }
     .tourism-mountain { position: absolute; right: -8%; bottom: -30%; left: -8%; height: 75%; border-radius: 50% 50% 0 0; transform: rotate(-7deg); }.mountain-back { background: #82958a; }.mountain-front { bottom: -42%; left: 25%; background: #536e61; transform: rotate(8deg); }
     .tourism-nav,.tourism-title { position: relative; z-index: 1; }.tourism-nav { display: flex; justify-content: space-between; padding: .5rem .65rem; color: #fffaf2; font-size: .42rem; }.tourism-nav b { font-size: .65rem; }.tourism-title { padding: .45rem .65rem; color: #fffaf2; }.tourism-title small { font-size: .38rem; font-weight: 800; letter-spacing: .12em; }.tourism-title strong { display: block; margin: .25rem 0 .5rem; font-family: "Manrope",sans-serif; font-size: 1.25rem; line-height: 1; letter-spacing: -.04em; }.tourism-title i { display: inline-block; padding: .32rem .5rem; border-radius: 99px; background: #8f2027; font-size: .4rem; font-style: normal; }.tourism-footer { display: flex; justify-content: space-between; padding: .4rem .2rem 0; color: #756b63; font-size: .4rem; letter-spacing: .08em; }
+    .preview-erp { padding: .7rem; background: #f7f5f1; }.erp-layout { display: flex; flex: 1; overflow: hidden; border: 1px solid #e9e4dc; border-radius: .55rem; background: #fff; }.erp-sidebar { display: flex; width: 2.8rem; flex: 0 0 2.8rem; flex-direction: column; align-items: center; gap: .65rem; padding: .65rem .35rem; background: #262b31; }.erp-sidebar b { margin-bottom: .3rem; color: #fffaf2; font-size: .43rem; }.erp-sidebar b span { color: #e7a1a0; }.erp-sidebar i { width: .75rem; height: .75rem; border-radius: .25rem; background: #59616a; }.erp-sidebar i.active { background: #b33a3d; }.erp-main { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: .32rem; padding: .55rem .65rem; color: #29231f; }.erp-topbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: .28rem; border-bottom: 1px solid #eee9e2; color: #62584f; font-size: .43rem; }.erp-topbar i { display: grid; width: 1rem; height: 1rem; place-items: center; border-radius: 50%; background: #f4e9e6; color: #8f2027; font-size: .34rem; font-style: normal; font-weight: 800; }.erp-main > small { color: #8b8178; font-size: .34rem; letter-spacing: .08em; }.erp-main > strong { font-family: "Manrope",sans-serif; font-size: .82rem; }.erp-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }.erp-metrics i { display: flex; flex-direction: column; gap: .15rem; padding: .35rem; border: 1px solid #eee9e2; border-radius: .35rem; background: #fffdfa; font-style: normal; }.erp-metrics small { color: #756b63; font-size: .32rem; }.erp-metrics b { color: #29231f; font-size: .48rem; }.erp-metrics span { color: #397d5b; font-size: .32rem; }.erp-chart { flex: 1; min-height: 2.3rem; padding: .4rem; border: 1px solid #eee9e2; border-radius: .35rem; }.erp-chart > b { color: #62584f; font-size: .38rem; }.erp-chart > div { display: flex; height: calc(100% - .5rem); align-items: end; justify-content: space-around; gap: .18rem; padding-top: .3rem; background: repeating-linear-gradient(to bottom,transparent 0,transparent 40%,#f0ece7 41%,transparent 43%); }.erp-chart i { width: 5%; height: 38%; border-radius: .1rem .1rem 0 0; background: #c96a67; }.erp-chart i:nth-child(3n) { height: 68%; }.erp-chart i:nth-child(4n) { height: 52%; }.erp-chart i:nth-child(5n) { height: 84%; background: #8f2027; }
     .glamore-preview { height: 14rem; overflow: hidden; border: 1px solid #f0cbd5; border-radius: 1rem; background: #fff8fa; box-shadow: 0 14px 35px rgba(106,24,47,.1); color: #43252f; font-family: "DM Sans",sans-serif; }
     .glamore-promo { height: 1.1rem; overflow: hidden; background: #b20e3b; color: white; text-align: center; font-size: .42rem; font-weight: 800; line-height: 1.1rem; }.glamore-nav { display: flex; height: 2rem; align-items: center; justify-content: space-between; gap: .4rem; padding: 0 .65rem; border-bottom: 1px solid #f2dce2; color: #8d6974; font-size: .42rem; }.glamore-nav b { color: #c20e40; font-family: "Manrope",sans-serif; font-size: .8rem; font-style: italic; }.glamore-nav span { flex: 1; padding: .28rem .45rem; border: 1px solid #f0d7df; border-radius: .45rem; }.glamore-nav i { font-style: normal; }
     .glamore-hero { margin: .45rem .55rem .35rem; padding: .55rem .65rem .5rem; border: 1px solid #f2dce2; border-radius: .6rem; background: radial-gradient(ellipse at 80% 15%,#f7ddec,transparent 38%),linear-gradient(135deg,#fce8ef,#fff8fa 65%,#f9e3e8); }.glamore-hero small { display: block; width: max-content; padding: .16rem .38rem; border: 1px solid #f2d5df; border-radius: 99px; background: white; color: #b20e3b; font-size: .38rem; }.glamore-hero strong { display: block; margin-top: .12rem; font-family: "Manrope",sans-serif; font-size: 1.45rem; line-height: 1; letter-spacing: -.06em; }.glamore-hero > span { display: block; margin-top: .15rem; color: #8d6974; font-size: .4rem; }.glamore-hero > span b { color: #c20e40; }
